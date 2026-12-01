@@ -399,7 +399,7 @@ const FRAGMENTOS = [
       ['<header', 'La navegación: el logo, el dock lateral y el menú del celular.'],
       ['<main>', 'El contenido principal. Dentro están las 8 secciones en orden.'],
       ['<h1>', 'El ÚNICO h1 de la página: nuestros nombres. Las demás secciones usan h2.'],
-      ['id="sobre-mi"', 'Cada sección tiene un id. El enlace <a href="#sobre-mi"> del menú salta hasta aquí.'],
+      ['id="nosotros"', 'Cada sección tiene un id. El enlace <a href="#nosotros"> del menú salta hasta aquí.'],
       ['id="codigo"', 'Sección extra (esta misma): explica el código de la página.'],
       ['<footer>', 'Pie de página. El año lo escribe JavaScript.'],
       ['js/main.js', 'Conecta nuestro JavaScript. Va al final del body para que el HTML ya exista cuando el script lo busque.']
@@ -424,14 +424,14 @@ const FRAGMENTOS = [
   {
     titulo: 'Una tarjeta de evidencia', archivo: 'index.html — #evidencias', tipo: 'html',
     codigo: () => htmlDe('#evidencias article'),
-    intro: 'Todas las tarjetas siguen el mismo patrón: imagen con etiqueta, fecha, título, descripción, "Lo que aprendí" y el enlace que abre el PDF.',
+    intro: 'Todas las tarjetas siguen el mismo patrón: imagen con etiqueta, fecha, título, descripción, "Lo que aprendimos" y el enlace que abre el PDF.',
     notas: [
       ['<article', 'article agrupa una pieza independiente. "foco" e "inclinar" son clases propias: JavaScript hace que la luz siga al cursor y que la tarjeta se incline en 3D. group permite que los hijos reaccionen con group-hover.'],
       ['aspect-[16/10]', 'Caja con proporción 16:10. overflow-hidden recorta la imagen cuando se agranda.'],
       ['<img', 'src apunta a la carpeta img/. alt describe la imagen para personas ciegas o si no carga. loading="lazy" la carga solo cuando te acercas. group-hover:scale-110 hace zoom al pasar el mouse por la tarjeta.'],
       ['backdrop-blur', 'La etiqueta flotante sobre la imagen: absolute top-3 left-3 la pone en la esquina y backdrop-blur desenfoca lo que hay detrás.'],
       ['<h4', 'Título de la tarjeta con la fuente Bricolage Grotesque (font-titulo).'],
-      ['Lo que aprendí', 'bg-aqua/10 = fondo aguamarina al 10 %; ring-1 dibuja un borde fino por fuera.'],
+      ['Lo que aprendimos', 'bg-aqua/10 = fondo aguamarina al 10 %; ring-1 dibuja un borde fino por fuera.'],
       ['target="_blank"', 'Abre el PDF en otra pestaña. rel="noopener" es una medida de seguridad. mt-auto empuja el enlace al fondo de la tarjeta.'],
       ['-rotate-45', 'La flecha gira -45° y se pinta de aguamarina cuando el mouse pasa por la tarjeta (group-hover).']
     ]
