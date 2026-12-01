@@ -27,11 +27,15 @@ portafolio/
 
 `inicio` · `sobre-mi` · `habilidades` · `evidencias` (9 tarjetas, Unidades I a V) · `linea-de-tiempo` · `reflexion` · `codigo` (sección extra) · `contacto`
 
+## Diseño
+
+Identidad "Pliego": papel crema, tinta negra y un solo color fuerte (azul cobalto), retícula suiza de 12 columnas visible, tipografía Archivo (ancho variable) e IBM Plex Mono para las etiquetas.
+
 ## JavaScript
 
-1. Menú hamburguesa en el celular
+1. Menú hamburguesa en el celular (menú de pantalla completa)
 2. Año automático en el footer
-3. Extras: modo claro/oscuro que se recuerda, filtro de evidencias por unidad, aparición al hacer scroll, botón "volver arriba", efecto máquina de escribir y fondo animado en canvas
+3. Extras: modo claro/oscuro que se recuerda, filtro de evidencias por unidad, títulos que se revelan palabra por palabra, números que cuentan, parallax, franja de texto que reacciona al scroll, línea de tiempo horizontal, reflexión que se "entinta" al bajar, cursor propio y botón "volver arriba"
 4. **Sección "Así está hecha esta página"**: un explorador que lee el HTML y el JavaScript reales de la página y explica cada línea, un traductor de clases de Tailwind y un modo inspector
 
 ## Uso de IA
