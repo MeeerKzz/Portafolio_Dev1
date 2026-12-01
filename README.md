@@ -26,7 +26,7 @@ portafolio/
 
 ## Secciones
 
-`inicio` · `nosotros` · `habilidades` · `evidencias` (9 tarjetas, Unidades I a V) · `linea-de-tiempo` · `reflexion` · `codigo` (sección extra) · `contacto`
+`inicio` · `sobre-mi` · `habilidades` · `evidencias` (9 tarjetas, Unidades I a V) · `linea-de-tiempo` · `reflexion` · `codigo` (sección extra) · `contacto`
 
 ## Diseño
 

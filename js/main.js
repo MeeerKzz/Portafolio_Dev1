@@ -399,7 +399,7 @@ const FRAGMENTOS = [
       ['<header', 'La navegación: el logo, el dock lateral y el menú del celular.'],
       ['<main>', 'El contenido principal. Dentro están las 8 secciones en orden.'],
       ['<h1>', 'El ÚNICO h1 de la página: nuestros nombres. Las demás secciones usan h2.'],
-      ['id="nosotros"', 'Cada sección tiene un id. El enlace <a href="#nosotros"> del menú salta hasta aquí.'],
+      ['id="sobre-mi"', 'Cada sección tiene un id. El enlace <a href="#sobre-mi"> del menú salta hasta aquí.'],
       ['id="codigo"', 'Sección extra (esta misma): explica el código de la página.'],
       ['<footer>', 'Pie de página. El año lo escribe JavaScript.'],
       ['js/main.js', 'Conecta nuestro JavaScript. Va al final del body para que el HTML ya exista cuando el script lo busque.']
