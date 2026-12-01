@@ -2,7 +2,7 @@
 
 Portafolio de **Kevin Doblas, Yenifer Guevara y Cristian Rios**, estudiantes de Desarrollo de Software del ITSE (Panamá). Reúne nuestras evidencias del cuatrimestre: algoritmos, PSeInt, vectores y C++. Proyecto final HDI2000 con el Prof. Jahir Agudo.
 
-🔗 **Página publicada:** https://URL-DE-VERCEL.vercel.app
+🔗 **Página publicada:** https://portafolio-dgr-itse.vercel.app
 📦 **Repositorio:** https://github.com/MeeerKzz/Portafolio_Dev1
 
 ## Tecnologías
