@@ -10,649 +10,558 @@
   <!-- Tailwind CSS v4 desde un CDN (nuestra única dependencia) -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-  <!-- Fuentes: Archivo (sans geométrica con ancho variable) e IBM Plex Mono (etiquetas y código) -->
+  <!-- Fuentes: Bricolage Grotesque (títulos), Manrope (texto) y JetBrains Mono (código) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Configuración de Tailwind: nuestra paleta "Pliego" y nuestras fuentes.
-       Así podemos escribir clases como bg-cobalto, text-tinta o font-mono. -->
+  <!-- Configuración de Tailwind: nuestra paleta "Aurora" y nuestras fuentes.
+       Así podemos escribir clases como bg-aqua, text-acento o font-titulo. -->
   <style type="text/tailwindcss">
     @theme {
-      --color-papel: var(--c-papel);     /* fondo: papel crema */
-      --color-tinta: var(--c-tinta);     /* texto: tinta casi negra */
-      --color-gris: var(--c-gris);       /* texto secundario */
-      --color-linea: var(--c-linea);     /* líneas finas de la retícula */
-      --color-panel: var(--c-panel);     /* bloques de fondo */
-      --color-cobalto: var(--c-cobalto); /* el color de la identidad */
-      --color-lima: #d4f542;             /* marcador de resaltado */
-      --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
-      --font-mono: "IBM Plex Mono", Consolas, monospace;
+      --color-noche: var(--c-noche);     /* fondo de la página */
+      --color-tinta: var(--c-tinta);     /* color del texto */
+      --color-suave: var(--c-suave);     /* texto secundario */
+      --color-acento: var(--c-acento);   /* detalles y enlaces */
+      --color-panel: var(--c-panel);     /* tarjetas de vidrio */
+      --color-borde: var(--c-borde);
+      --color-aqua: #3ee6c1;
+      --color-cielo: #38bdf8;
+      --color-coral: #ff7a6b;
+      --color-lima: #c6f36b;
+      --color-abismo: #031a1d;
+      --font-titulo: "Bricolage Grotesque", "Segoe UI", sans-serif;
+      --font-sans: "Manrope", "Segoe UI", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
     }
 
-    /* Utilidad propia "ancho": letra expandida (eje de ancho de Archivo) */
-    @utility ancho {
-      font-stretch: 125%;
+    /* Utilidad propia "vidrio": panel semitransparente con desenfoque */
+    @utility vidrio {
+      background: var(--c-panel);
+      border: 1px solid var(--c-borde);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
-    /* Utilidad propia "contorno": letra solo con borde, sin relleno */
-    @utility contorno {
+    /* Utilidad propia: texto con degradado aurora que se mueve */
+    @utility texto-aurora {
+      background: linear-gradient(90deg, #3ee6c1, #38bdf8, #c6f36b, #ff7a6b, #3ee6c1);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
       color: transparent;
-      -webkit-text-stroke: 1.5px var(--c-tinta);
-    }
-    /* Utilidad propia "marcador": subrayado grueso tipo resaltador */
-    @utility marcador {
-      background: linear-gradient(transparent 6%, #d4f542 6%, #d4f542 96%, transparent 96%);
-      padding: 0 .14em;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-      color: #121212;
+      animation: deslizar 9s linear infinite;
     }
   </style>
 
-  <!-- CSS normal: variables del modo claro/oscuro y las animaciones -->
+  <!-- CSS normal: variables del modo oscuro/claro y animaciones -->
   <style>
     :root {
-      --c-papel: #eeeae1; --c-tinta: #121212; --c-gris: #6b6760;
-      --c-linea: rgba(18,18,18,.13); --c-panel: #e4dfd4; --c-cobalto: #2337ff;
-      --curva: cubic-bezier(.16,1,.3,1);
+      --c-noche: #041417; --c-tinta: #e8fbf6; --c-suave: #9cc3bb; --c-acento: #3ee6c1;
+      --c-panel: rgba(255,255,255,.055); --c-borde: rgba(160,255,230,.15);
+      --c-aurora: 1;
     }
-    html.oscuro {
-      --c-papel: #121212; --c-tinta: #eeeae1; --c-gris: #9a968e;
-      --c-linea: rgba(238,234,225,.13); --c-panel: #1c1c1b; --c-cobalto: #5b6bff;
+    html.claro {
+      --c-noche: #eef7f4; --c-tinta: #0b2a2a; --c-suave: #4b6b66; --c-acento: #0b9c83;
+      --c-panel: rgba(255,255,255,.68); --c-borde: rgba(11,42,42,.12);
+      --c-aurora: .55;
     }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-    body { background: var(--c-papel); color: var(--c-tinta); transition: background .6s, color .6s; }
-    ::selection { background: var(--c-cobalto); color: #eeeae1; }
+    html { scroll-behavior: smooth; scroll-padding-top: 40px; }
+    body { background: var(--c-noche); color: var(--c-tinta); transition: background .6s, color .6s; }
+    ::selection { background: #3ee6c1; color: #031a1d; }
     pre, code { font-variant-ligatures: none; }
+    @keyframes deslizar { to { background-position: -300% 0; } }
+    @keyframes orbitar { to { transform: rotate(360deg); } }
+    @keyframes contraorbitar { to { transform: rotate(-360deg); } }
+    @keyframes latido { 50% { transform: scale(1.08); box-shadow: 0 0 60px rgba(62,230,193,.55); } }
+    @keyframes parpadeo { 50% { opacity: 0; } }
+    @keyframes bajar { 0% { transform: translate(-50%, -4px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translate(-50%, 12px); opacity: 0; } }
 
-    /* Grano de papel */
-    .grano { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+    /* Fondo aurora: el canvas se desenfoca para que las cintas se vean suaves */
+    #fondo { filter: blur(38px) saturate(130%); opacity: var(--c-aurora); transition: opacity .6s; }
 
-    /* Telón de entrada */
-    #telon { display: none; }
-    html.js #telon { display: flex; transition: transform 1s var(--curva); }
-    html.js #telon.fuera { transform: translateY(-101%); }
+    /* Borde con degradado que gira (tarjetas destacadas) */
+    @property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    .borde-vivo { position: relative; isolation: isolate; }
+    .borde-vivo::before { content: ""; position: absolute; inset: -1px; z-index: 1; pointer-events: none; border-radius: inherit; padding: 1.5px;
+      background: conic-gradient(from var(--ang), transparent 0 55%, #3ee6c1, #38bdf8, #ff7a6b, transparent 95%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: girarBorde 5s linear infinite; }
+    @keyframes girarBorde { to { --ang: 360deg; } }
+
+    /* Foco de luz que sigue al cursor dentro de una tarjeta (JS pone --x y --y) */
+    .foco { position: relative; overflow: hidden; }
+    .foco::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+      background: radial-gradient(360px circle at var(--x, 50%) var(--y, 50%), rgba(62,230,193,.16), transparent 60%); }
+    .foco:hover::after { opacity: 1; }
+
+    /* Inclinación 3D (JS cambia --rx y --ry) */
+    .inclinar { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 
     /* Aparición al hacer scroll (la clase .visible la pone JavaScript) */
-    html.js .aparecer { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--curva), transform .9s var(--curva); }
-    html.js .aparecer.visible { opacity: 1; transform: none; }
+    html.js .aparecer { opacity: 0; translate: 0 34px; scale: .98; filter: blur(6px);
+      transition: opacity .9s cubic-bezier(.2,.8,.2,1), translate .9s cubic-bezier(.2,.8,.2,1), scale .9s, filter .9s, transform .5s cubic-bezier(.2,.8,.2,1); }
+    html.js .aparecer.visible { opacity: 1; translate: none; scale: none; filter: none; }
+    .cursor-escribir::after { content: ""; display: inline-block; width: 3px; height: 1em; margin-left: 4px; vertical-align: -.12em; background: #3ee6c1; animation: parpadeo 1s steps(1) infinite; }
 
-    /* Títulos que se revelan palabra por palabra */
-    .palabra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
-    .palabra > span { display: inline-block; transition: transform 1s var(--curva); }
-    html.js [data-partir] .palabra > span { transform: translateY(105%); }
-    html.js [data-partir].visible .palabra > span { transform: none; }
+    /* Dock lateral: etiqueta que aparece al pasar el mouse */
+    .dock a span { opacity: 0; translate: -6px 0; transition: .25s; pointer-events: none; }
+    .dock a:hover span, .dock a:focus-visible span { opacity: 1; translate: none; }
+    .dock a.activo { background: rgba(62,230,193,.18); box-shadow: inset 0 0 0 1px rgba(62,230,193,.45); }
 
-    /* Regla que se dibuja de izquierda a derecha */
-    html.js .regla { transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--curva); }
-    html.js .visible .regla, html.js .visible.regla { transform: scaleX(1); }
-
-    /* Imágenes de evidencias: se destapan desde abajo */
-    html.js .destapar { clip-path: inset(100% 0 0 0); transition: clip-path 1.2s var(--curva) .1s; }
-    html.js .visible .destapar { clip-path: inset(0 0 0 0); }
-
-    /* Reflexión: palabras que se entintan con el scroll */
-    .pal { opacity: .16; transition: opacity .35s; }
-    .pal.tinta { opacity: 1; }
-
-    /* Línea de tiempo: año que se rellena cuando pasa por el centro */
-    .hito .anio { transition: color .5s, -webkit-text-stroke-color .5s; }
-    .hito.activo .anio { color: var(--c-cobalto); -webkit-text-stroke-color: var(--c-cobalto); }
-
-    /* Cursor propio (solo con mouse) */
-    #cursor { transition: width .35s var(--curva), height .35s var(--curva), background .3s, opacity .3s; }
-    #cursor.grande { width: 64px; height: 64px; background: transparent; border: 1.5px solid var(--c-cobalto); }
-    @media (pointer: coarse) { #cursor { display: none; } }
+    /* Línea de tiempo */
+    .hito .punto { transition: background .4s, box-shadow .4s, scale .4s; }
+    .hito.activo .punto { background: #3ee6c1; box-shadow: 0 0 0 6px rgba(62,230,193,.18), 0 0 26px #3ee6c1; scale: 1.2; }
 
     /* Explorador de código */
-    .linea { display: grid; grid-template-columns: 3.4em 1fr; border-left: 3px solid transparent; }
+    .linea { display: grid; grid-template-columns: 3.2em 1fr; border-left: 3px solid transparent; }
     .linea.con-nota { cursor: pointer; }
-    .linea.con-nota .n { color: #2337ff; font-weight: 600; }
-    .linea.con-nota:hover { background: rgba(35,55,255,.06); }
-    .linea.elegida { background: rgba(212,245,66,.55); border-left-color: #2337ff; }
-    .tk-etq { color: #c8102e; } .tk-atr { color: #2337ff; } .tk-txt { color: #1d7a3a; }
-    .tk-com { color: #8a857c; font-style: italic; } .tk-pal { color: #2337ff; font-weight: 600; } .tk-num { color: #a3540a; }
+    .linea.con-nota .n::before { content: "◆"; color: #3ee6c1; font-size: 8px; position: relative; left: -6px; top: -2px; }
+    .linea.con-nota:hover { background: rgba(62,230,193,.07); }
+    .linea.elegida { background: rgba(62,230,193,.15); border-left-color: #3ee6c1; }
+    .tk-etq { color: #ff8f80; } .tk-atr { color: #7dd3fc; } .tk-txt { color: #c6f36b; }
+    .tk-com { color: #6f9a92; font-style: italic; } .tk-pal { color: #3ee6c1; } .tk-num { color: #fbbf77; }
 
     /* Modo inspector */
-    .inspeccionado { outline: 2px solid var(--c-cobalto) !important; outline-offset: 3px; }
+    .inspeccionado { outline: 2px dashed #3ee6c1 !important; outline-offset: 2px; }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      html.js .aparecer, html.js [data-partir] .palabra > span, html.js .regla, html.js .destapar { opacity: 1; transform: none; clip-path: none; transition: none; }
-      html.js #telon { display: none; }
-      .pal { opacity: 1; }
+      html.js .aparecer { opacity: 1; translate: none; scale: none; filter: none; transition: none; }
+      .texto-aurora, .borde-vivo::before, .orbita, .orbita > *, .nucleo { animation: none !important; }
     }
   </style>
   <!-- Activa las animaciones solo si JavaScript funciona -->
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
-<body class="font-sans text-[17px] leading-relaxed antialiased overflow-x-hidden">
+<body class="font-sans text-[16.5px] leading-relaxed overflow-x-hidden">
 
-  <!-- Telón de entrada: un bloque cobalto que se levanta al cargar -->
-  <div id="telon" class="fixed inset-0 z-[70] items-end justify-between bg-cobalto p-5 text-[#eeeae1] md:p-8" aria-hidden="true">
-    <span class="ancho text-[22vw] leading-[.8] font-black tracking-tight">D/G/R</span>
-    <span class="font-mono text-xs uppercase">Portafolio · 2026</span>
-  </div>
+  <!-- Fondo aurora (lo dibuja JavaScript), un velo para dar profundidad y luciérnagas -->
+  <canvas id="fondo" class="fixed inset-0 -z-20 h-full w-full" aria-hidden="true"></canvas>
+  <div class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,transparent_20%,var(--c-noche)_80%)]" aria-hidden="true"></div>
+  <canvas id="luciernagas" class="pointer-events-none fixed inset-0 -z-10 h-full w-full" aria-hidden="true"></canvas>
 
-  <!-- Retícula de 12 columnas (identidad gráfica) y grano de papel -->
-  <div class="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-    <div class="mx-auto grid h-full max-w-[1400px] grid-cols-4 px-5 md:px-8 lg:grid-cols-12">
-      <div class="border-l border-linea"></div><div class="border-l border-linea"></div><div class="border-l border-linea"></div><div class="border-x border-linea lg:border-r-0"></div>
-      <div class="hidden border-l border-linea lg:block"></div><div class="hidden border-l border-linea lg:block"></div><div class="hidden border-l border-linea lg:block"></div><div class="hidden border-l border-linea lg:block"></div>
-      <div class="hidden border-l border-linea lg:block"></div><div class="hidden border-l border-linea lg:block"></div><div class="hidden border-l border-linea lg:block"></div><div class="hidden border-x border-linea lg:block"></div>
-    </div>
-  </div>
-  <div class="grano pointer-events-none fixed inset-0 z-[65] opacity-[.07] mix-blend-multiply" aria-hidden="true"></div>
+  <!-- Barra de progreso de lectura -->
+  <div id="progreso" class="fixed top-0 left-0 z-50 h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-aqua via-cielo to-coral"></div>
 
-  <!-- Cursor propio -->
-  <div id="cursor" class="pointer-events-none fixed top-0 left-0 z-[80] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cobalto opacity-0" aria-hidden="true"></div>
-
-  <!-- ===== ENCABEZADO Y MENÚ: barra fija; en celular el botón ☰ abre el menú ===== -->
-  <header id="encabezado" class="fixed inset-x-0 top-0 z-50 border-b border-linea bg-papel">
-    <nav class="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 px-5 md:px-8">
-      <!-- Logotipo -->
-      <a href="#inicio" class="ancho text-xl font-black tracking-tight">D/G/R<sup class="ml-0.5 font-mono text-[10px] font-normal">®</sup></a>
-
-      <!-- Indicador de sección: JavaScript lo cambia al hacer scroll -->
-      <p id="indicador" class="hidden font-mono text-xs uppercase lg:block" aria-hidden="true">00 / 07 — Inicio</p>
-
-      <!-- Enlaces para computadora (ocultos en celular: hidden md:flex) -->
-      <ul id="menu-escritorio" class="hidden items-center gap-5 font-mono text-xs uppercase md:flex">
-        <li><a href="#sobre-mi" class="relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100">Nosotros</a></li>
-        <li><a href="#habilidades" class="relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100">Habilidades</a></li>
-        <li><a href="#evidencias" class="relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100">Evidencias</a></li>
-        <li><a href="#linea-de-tiempo" class="relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100">Historia</a></li>
-        <li><a href="#reflexion" class="relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100">Reflexión</a></li>
-        <li><a href="#codigo" class="relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100">Código</a></li>
-        <li><a href="#contacto" class="relative py-1 after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100">Contacto</a></li>
-      </ul>
-
-      <div class="flex items-center gap-2">
+  <!-- ===== ENCABEZADO Y MENÚ: logo arriba, dock lateral en computadora y menú ☰ en celular ===== -->
+  <header id="encabezado">
+    <!-- Logo y botones de arriba -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between px-4 pt-4 md:px-6">
+      <a href="#inicio" class="vidrio pointer-events-auto flex items-center gap-2.5 rounded-2xl py-2 pr-4 pl-2 font-titulo font-extrabold">
+        <span class="grid size-8 place-items-center rounded-xl bg-gradient-to-br from-aqua to-cielo text-xs text-abismo">DGR</span>
+        <span class="hidden sm:inline">Portafolio</span>
+      </a>
+      <div class="pointer-events-auto flex items-center gap-2">
         <!-- Botón de modo claro / oscuro -->
-        <button id="btn-tema" type="button" class="flex items-center gap-2 rounded-full border border-tinta px-3 py-1.5 font-mono text-xs uppercase transition-colors hover:bg-tinta hover:text-papel" aria-label="Cambiar entre modo claro y oscuro"><span class="tema-icono inline-block size-3 rounded-full border border-current bg-[linear-gradient(90deg,currentColor_50%,transparent_50%)]"></span><span class="tema-texto">Oscuro</span></button>
+        <button id="btn-tema" type="button" class="vidrio grid size-11 place-items-center rounded-2xl text-lg transition hover:scale-105" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
         <!-- Botón ☰: solo se ve en celular (md:hidden) -->
-        <button id="btn-menu" type="button" class="rounded-full bg-tinta px-4 py-1.5 font-mono text-xs uppercase text-papel md:hidden" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+        <button id="btn-menu" type="button" class="vidrio grid size-11 place-items-center rounded-2xl text-xl md:hidden" aria-label="Abrir menú" aria-expanded="false">☰</button>
       </div>
+    </div>
+
+    <!-- Dock lateral para computadora (oculto en celular: hidden md:block) -->
+    <nav class="dock fixed top-1/2 left-4 z-40 hidden -translate-y-1/2 md:block" aria-label="Secciones">
+      <ul id="menu-escritorio" class="vidrio flex flex-col gap-1 rounded-3xl p-2">
+        <li><a href="#inicio" class="relative grid size-11 place-items-center rounded-2xl text-lg transition hover:bg-aqua/10">🏠<span class="vidrio absolute left-14 rounded-xl px-3 py-1 text-sm whitespace-nowrap">Inicio</span></a></li>
+        <li><a href="#sobre-mi" class="relative grid size-11 place-items-center rounded-2xl text-lg transition hover:bg-aqua/10">👥<span class="vidrio absolute left-14 rounded-xl px-3 py-1 text-sm whitespace-nowrap">Nosotros</span></a></li>
+        <li><a href="#habilidades" class="relative grid size-11 place-items-center rounded-2xl text-lg transition hover:bg-aqua/10">⚡<span class="vidrio absolute left-14 rounded-xl px-3 py-1 text-sm whitespace-nowrap">Habilidades</span></a></li>
+        <li><a href="#evidencias" class="relative grid size-11 place-items-center rounded-2xl text-lg transition hover:bg-aqua/10">📂<span class="vidrio absolute left-14 rounded-xl px-3 py-1 text-sm whitespace-nowrap">Evidencias</span></a></li>
+        <li><a href="#linea-de-tiempo" class="relative grid size-11 place-items-center rounded-2xl text-lg transition hover:bg-aqua/10">⏳<span class="vidrio absolute left-14 rounded-xl px-3 py-1 text-sm whitespace-nowrap">Historia</span></a></li>
+        <li><a href="#reflexion" class="relative grid size-11 place-items-center rounded-2xl text-lg transition hover:bg-aqua/10">💬<span class="vidrio absolute left-14 rounded-xl px-3 py-1 text-sm whitespace-nowrap">Reflexión</span></a></li>
+        <li><a href="#codigo" class="relative grid size-11 place-items-center rounded-2xl font-mono text-xs font-semibold transition hover:bg-aqua/10">&lt;/&gt;<span class="vidrio absolute left-14 rounded-xl px-3 py-1 font-sans text-sm font-normal whitespace-nowrap">Código</span></a></li>
+        <li><a href="#contacto" class="relative grid size-11 place-items-center rounded-2xl text-lg transition hover:bg-aqua/10">✉️<span class="vidrio absolute left-14 rounded-xl px-3 py-1 text-sm whitespace-nowrap">Contacto</span></a></li>
+      </ul>
     </nav>
-    <!-- Barra de progreso de lectura -->
-    <div id="progreso" class="absolute -bottom-px left-0 h-[2px] w-full origin-left scale-x-0 bg-cobalto"></div>
 
     <!-- Menú del celular: empieza oculto (hidden) y JavaScript lo muestra -->
-    <ul id="menu-movil" class="fixed inset-x-0 top-16 bottom-0 hidden flex-col justify-center gap-1 bg-cobalto px-5 text-[#eeeae1] md:hidden">
-      <li><a href="#sobre-mi" class="ancho flex items-baseline gap-3 py-1 text-4xl font-black"><span class="font-mono text-xs font-normal">01</span>Nosotros</a></li>
-      <li><a href="#habilidades" class="ancho flex items-baseline gap-3 py-1 text-4xl font-black"><span class="font-mono text-xs font-normal">02</span>Habilidades</a></li>
-      <li><a href="#evidencias" class="ancho flex items-baseline gap-3 py-1 text-4xl font-black"><span class="font-mono text-xs font-normal">03</span>Evidencias</a></li>
-      <li><a href="#linea-de-tiempo" class="ancho flex items-baseline gap-3 py-1 text-4xl font-black"><span class="font-mono text-xs font-normal">04</span>Historia</a></li>
-      <li><a href="#reflexion" class="ancho flex items-baseline gap-3 py-1 text-4xl font-black"><span class="font-mono text-xs font-normal">05</span>Reflexión</a></li>
-      <li><a href="#codigo" class="ancho flex items-baseline gap-3 py-1 text-4xl font-black"><span class="font-mono text-xs font-normal">06</span>Código</a></li>
-      <li><a href="#contacto" class="ancho flex items-baseline gap-3 py-1 text-4xl font-black"><span class="font-mono text-xs font-normal">07</span>Contacto</a></li>
+    <ul id="menu-movil" class="vidrio fixed inset-x-4 top-20 z-40 hidden flex-col gap-1 rounded-3xl p-3 text-lg md:hidden">
+      <li><a href="#sobre-mi" class="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-aqua/10">👥 Nosotros</a></li>
+      <li><a href="#habilidades" class="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-aqua/10">⚡ Habilidades</a></li>
+      <li><a href="#evidencias" class="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-aqua/10">📂 Evidencias</a></li>
+      <li><a href="#linea-de-tiempo" class="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-aqua/10">⏳ Historia</a></li>
+      <li><a href="#reflexion" class="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-aqua/10">💬 Reflexión</a></li>
+      <li><a href="#codigo" class="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-aqua/10">🧩 Código</a></li>
+      <li><a href="#contacto" class="flex items-center gap-3 rounded-2xl px-4 py-3 hover:bg-aqua/10">✉️ Contacto</a></li>
     </ul>
   </header>
 
-  <main>
+  <main class="md:pl-20">
 
-    <!-- ===== 1. INICIO (hero asimétrico): nombres, carrera, frase y botones ===== -->
-    <section id="inicio" data-nombre="Inicio" class="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-5 pt-24 pb-10 md:px-8">
-      <!-- Fila de datos tipo ficha de revista -->
-      <div class="grid grid-cols-2 gap-y-2 border-b border-tinta pb-3 font-mono text-[11px] uppercase md:grid-cols-4 lg:grid-cols-12">
-        <p class="lg:col-span-3">(Portafolio)</p>
-        <p class="lg:col-span-3">Edición — 2026</p>
-        <p class="lg:col-span-3">ITSE · Panamá</p>
-        <p class="lg:col-span-3 lg:text-right">Desarrollo de Software</p>
-      </div>
-
-      <!-- El único h1 de la página: nuestros nombres, en tres líneas desplazadas -->
-      <h1 id="titulo-principal" class="relative mt-10 text-[clamp(34px,9.4vw,124px)] leading-[.88] font-extrabold tracking-[-.045em] md:mt-14">
-        <span class="linea-h1 block overflow-hidden"><span class="block">Kevin Doblas</span></span>
-        <span class="linea-h1 block overflow-hidden lg:pl-[16.66%]"><span class="block">Yenifer <span class="text-cobalto">Guevara</span></span></span>
-        <span class="linea-h1 block overflow-hidden lg:pl-[8.33%]"><span class="block">Cristian Rios<span class="text-cobalto">.</span></span></span>
-      </h1>
-
-      <!-- Sello circular que gira con el scroll -->
-      <div id="sello" class="absolute top-[38%] right-5 hidden size-40 md:right-8 lg:block" aria-hidden="true">
-        <svg viewBox="0 0 200 200" class="sello-giro size-full">
-          <defs><path id="circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-          <text class="fill-tinta font-mono text-[15px] uppercase tracking-[.28em]"><textPath href="#circulo">Portafolio · ITSE · 2026 · PSeInt · C++ ·</textPath></text>
-        </svg>
-        <span class="absolute inset-0 m-auto grid size-16 place-items-center rounded-full bg-cobalto text-2xl text-[#eeeae1]">↓</span>
-      </div>
-
-      <!-- Parte de abajo: frase, botones y números -->
-      <div class="mt-auto grid gap-8 pt-14 lg:grid-cols-12 lg:items-end">
-        <!-- Frase con efecto de máquina de escribir (JavaScript cambia el texto) -->
-        <p class="text-xl leading-snug font-medium md:text-2xl lg:col-span-4">
-          <span class="font-mono text-[11px] font-normal text-gris uppercase">(Lema)</span><br>
-          <span id="frase" class="marcador">De PSeInt a C++, paso a paso.</span><span class="animate-pulse text-cobalto">▌</span>
-        </p>
-        <div class="flex flex-wrap gap-3 lg:col-span-4 lg:col-start-5">
-          <a href="#evidencias" class="boton group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-tinta px-6 py-3.5 font-semibold text-papel">
-            <span class="absolute inset-0 translate-y-full rounded-full bg-cobalto transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0"></span>
-            <span class="relative">Ver nuestras evidencias</span><span class="relative transition-transform duration-500 group-hover:translate-x-1 group-hover:rotate-[-45deg]">→</span>
-          </a>
-          <a href="#contacto" class="boton group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-tinta px-6 py-3.5 font-semibold">
-            <span class="absolute inset-0 origin-left scale-x-0 bg-lima transition-transform duration-500 group-hover:scale-x-100"></span>
-            <span class="relative group-hover:text-[#121212]">Contáctanos</span>
-          </a>
+    <!-- ===== 1. INICIO: cuadrícula "bento" con nombres, órbita y números ===== -->
+    <section id="inicio" class="mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-4 pt-24 pb-10">
+      <div class="grid gap-4 lg:grid-cols-12">
+        <!-- Tarjeta principal -->
+        <div class="aparecer vidrio foco borde-vivo rounded-[2rem] p-7 md:p-10 lg:col-span-8 lg:row-span-2">
+          <p class="inline-flex items-center gap-2 rounded-full border border-aqua/40 bg-aqua/10 px-4 py-1.5 text-xs font-semibold tracking-[.16em] text-acento uppercase">
+            <span class="size-2 animate-pulse rounded-full bg-aqua"></span> Desarrollo de Software · ITSE
+          </p>
+          <!-- El único h1 de la página: nuestros nombres -->
+          <h1 class="mt-6 font-titulo text-[clamp(38px,6.2vw,76px)] leading-[1.02] font-extrabold tracking-tight">
+            Kevin Doblas,<br>Yenifer Guevara<br><span class="texto-aurora">y Cristian Rios</span>
+          </h1>
+          <!-- Frase con efecto de máquina de escribir (JavaScript cambia el texto) -->
+          <p class="mt-5 min-h-[3.2em] max-w-xl text-lg text-suave md:text-xl"><span id="frase" class="cursor-escribir">De PSeInt a C++, paso a paso.</span></p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#evidencias" class="group relative inline-flex items-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-aqua to-cielo px-6 py-3.5 font-bold text-abismo shadow-[0_10px_40px_-10px_#3ee6c1] transition hover:-translate-y-0.5">
+              <span class="absolute inset-0 -translate-x-full skew-x-12 bg-white/35 transition-transform duration-700 group-hover:translate-x-full"></span>
+              <span class="relative">Ver nuestras evidencias</span><span class="relative transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a href="#contacto" class="vidrio inline-flex items-center gap-2 rounded-2xl px-6 py-3.5 font-semibold transition hover:border-aqua hover:text-acento">Contáctanos</a>
+          </div>
         </div>
-        <!-- Datos rápidos con números que cuentan -->
-        <ul class="grid grid-cols-3 border-t border-tinta lg:col-span-4 lg:col-start-9">
-          <li class="border-r border-linea pt-3 pr-3"><b class="ancho block text-5xl font-black tracking-tight" data-contar="9">09</b><span class="font-mono text-[11px] uppercase text-gris">Evidencias</span></li>
-          <li class="border-r border-linea px-3 pt-3"><b class="ancho block text-5xl font-black tracking-tight" data-contar="2">02</b><span class="font-mono text-[11px] uppercase text-gris">Lenguajes: PSeInt y C++</span></li>
-          <li class="pt-3 pl-3"><b class="ancho block text-5xl font-black tracking-tight" data-contar="3">03</b><span class="font-mono text-[11px] uppercase text-gris">Integrantes</span></li>
+
+        <!-- Tarjeta órbita: los tres integrantes giran alrededor del núcleo -->
+        <div class="aparecer vidrio foco relative grid min-h-72 place-items-center overflow-hidden rounded-[2rem] lg:col-span-4" aria-label="Integrantes del grupo">
+          <div class="absolute size-56 rounded-full bg-aqua/10 blur-3xl"></div>
+          <div class="orbita absolute size-48 rounded-full border border-dashed border-aqua/35 [animation:orbitar_18s_linear_infinite]">
+            <span class="absolute -top-6 left-1/2 -ml-6 grid size-12 place-items-center rounded-full bg-gradient-to-br from-aqua to-cielo font-titulo font-extrabold text-abismo shadow-lg [animation:contraorbitar_18s_linear_infinite]" title="Kevin Doblas">KD</span>
+            <span class="absolute bottom-3 -left-4 grid size-12 place-items-center rounded-full bg-gradient-to-br from-lima to-aqua font-titulo font-extrabold text-abismo shadow-lg [animation:contraorbitar_18s_linear_infinite]" title="Yenifer Guevara">YG</span>
+            <span class="absolute -right-4 bottom-3 grid size-12 place-items-center rounded-full bg-gradient-to-br from-coral to-cielo font-titulo font-extrabold text-abismo shadow-lg [animation:contraorbitar_18s_linear_infinite]" title="Cristian Rios">CR</span>
+          </div>
+          <div class="nucleo relative grid size-20 place-items-center rounded-full bg-gradient-to-br from-aqua to-cielo font-mono text-lg font-semibold text-abismo [animation:latido_3s_ease-in-out_infinite]">&lt;/&gt;</div>
+          <p class="absolute bottom-4 text-xs tracking-[.2em] text-suave uppercase">3 integrantes · 1 equipo</p>
+        </div>
+
+        <!-- Tarjeta de números que cuentan -->
+        <ul class="aparecer vidrio foco grid grid-cols-3 divide-x divide-borde rounded-[2rem] py-6 lg:col-span-4">
+          <li class="px-3 text-center"><b class="block font-titulo text-4xl font-extrabold text-acento" data-contar="9">09</b><span class="text-xs text-suave">evidencias</span></li>
+          <li class="px-3 text-center"><b class="block font-titulo text-4xl font-extrabold text-acento" data-contar="2">02</b><span class="text-xs text-suave">lenguajes: PSeInt y C++</span></li>
+          <li class="px-3 text-center"><b class="block font-titulo text-4xl font-extrabold text-acento" data-contar="3">03</b><span class="text-xs text-suave">integrantes</span></li>
+        </ul>
+      </div>
+      <!-- Indicador para bajar -->
+      <a href="#sobre-mi" class="mx-auto mt-10 flex flex-col items-center gap-2 text-xs tracking-[.2em] text-suave uppercase" aria-label="Bajar a Sobre nosotros">
+        Desliza
+        <span class="relative h-10 w-6 rounded-full border border-borde"><span class="absolute top-2 left-1/2 h-2 w-1 rounded-full bg-aqua [animation:bajar_1.8s_ease-in-out_infinite]"></span></span>
+      </a>
+    </section>
+
+    <!-- ===== 2. SOBRE NOSOTROS ===== -->
+    <section id="sobre-mi" class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div class="aparecer text-center">
+        <span class="inline-grid size-12 place-items-center rounded-2xl border border-aqua/40 bg-aqua/10 font-mono text-sm text-acento">01</span>
+        <h2 class="mt-4 font-titulo text-4xl font-extrabold tracking-tight md:text-6xl">Sobre nosotros</h2>
+        <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-aqua via-cielo to-coral"></div>
+      </div>
+      <div class="mt-12 grid gap-5 lg:grid-cols-5">
+        <div class="aparecer vidrio foco rounded-[2rem] p-7 text-lg text-suave md:p-9 lg:col-span-3">
+          <p class="font-titulo text-2xl leading-snug font-semibold text-tinta md:text-3xl">Somos tres estudiantes de Desarrollo de Software en el Instituto Técnico Superior Especializado (ITSE), en Panamá.</p>
+          <p class="mt-5">Este cuatrimestre empezamos desde cero: aprendimos qué es un algoritmo, a representarlo en pseudocódigo y en diagramas de flujo, y a probarlo con casos reales en PSeInt.</p>
+          <p class="mt-4">Después dimos el salto a C++, donde cada detalle cuenta: tipos de datos, validar lo que escribe el usuario y probar cada caso. Elegimos esta carrera porque nos gusta entender cómo funcionan las cosas por dentro y crear programas que resuelvan problemas de verdad. Este portafolio reúne ese camino.</p>
+          <ul class="mt-6 flex flex-wrap gap-2 text-sm text-tinta">
+            <li class="rounded-full border border-borde bg-panel px-3 py-1">📍 Panamá</li>
+            <li class="rounded-full border border-borde bg-panel px-3 py-1">🎓 ITSE 2026</li>
+            <li class="rounded-full border border-borde bg-panel px-3 py-1">💻 PSeInt · C++ · Web</li>
+          </ul>
+        </div>
+        <!-- Tarjetas de integrantes, con inclinación 3D -->
+        <ul class="grid gap-4 lg:col-span-2">
+          <li class="aparecer vidrio foco inclinar flex items-center gap-4 rounded-[1.6rem] p-5">
+            <span class="grid size-14 flex-none place-items-center rounded-2xl bg-gradient-to-br from-aqua to-cielo font-titulo text-lg font-extrabold text-abismo">KD</span>
+            <div><h3 class="font-titulo text-xl font-semibold">Kevin Doblas</h3><p class="text-sm text-suave">Estudiante de Desarrollo de Software</p></div>
+          </li>
+          <li class="aparecer vidrio foco inclinar flex items-center gap-4 rounded-[1.6rem] p-5">
+            <span class="grid size-14 flex-none place-items-center rounded-2xl bg-gradient-to-br from-lima to-aqua font-titulo text-lg font-extrabold text-abismo">YG</span>
+            <div><h3 class="font-titulo text-xl font-semibold">Yenifer Guevara</h3><p class="text-sm text-suave">Estudiante de Desarrollo de Software</p></div>
+          </li>
+          <li class="aparecer vidrio foco inclinar flex items-center gap-4 rounded-[1.6rem] p-5">
+            <span class="grid size-14 flex-none place-items-center rounded-2xl bg-gradient-to-br from-coral to-cielo font-titulo text-lg font-extrabold text-abismo">CR</span>
+            <div><h3 class="font-titulo text-xl font-semibold">Cristian Rios</h3><p class="text-sm text-suave">Estudiante de Desarrollo de Software</p></div>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- Franja de texto en movimiento (reacciona a la velocidad del scroll) -->
-    <div class="overflow-hidden border-y border-tinta bg-tinta py-4 text-papel" aria-hidden="true">
-      <div id="marquesina" class="ancho flex w-max text-3xl font-black whitespace-nowrap uppercase md:text-5xl">
-        <span class="pr-8">PSeInt <span class="text-lima">✳</span> C++ <span class="text-lima">✳</span> Algoritmos <span class="text-lima">✳</span> Vectores <span class="text-lima">✳</span> Diagramas de flujo <span class="text-lima">✳</span> Git <span class="text-lima">✳</span> Tailwind <span class="text-lima">✳</span> JavaScript <span class="text-lima">✳</span></span>
-        <span class="pr-8">PSeInt <span class="text-lima">✳</span> C++ <span class="text-lima">✳</span> Algoritmos <span class="text-lima">✳</span> Vectores <span class="text-lima">✳</span> Diagramas de flujo <span class="text-lima">✳</span> Git <span class="text-lima">✳</span> Tailwind <span class="text-lima">✳</span> JavaScript <span class="text-lima">✳</span></span>
+    <!-- ===== 3. HABILIDADES: mosaico con luz que sigue al cursor ===== -->
+    <section id="habilidades" class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div class="aparecer text-center">
+        <span class="inline-grid size-12 place-items-center rounded-2xl border border-aqua/40 bg-aqua/10 font-mono text-sm text-acento">02</span>
+        <h2 class="mt-4 font-titulo text-4xl font-extrabold tracking-tight md:text-6xl">Habilidades digitales</h2>
+        <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-aqua via-cielo to-coral"></div>
       </div>
-    </div>
-
-    <!-- ===== 2. SOBRE NOSOTROS ===== -->
-    <section id="sobre-mi" data-nombre="Nosotros" class="mx-auto max-w-[1400px] px-5 py-24 md:px-8 md:py-36">
-      <div class="aparecer grid gap-6 lg:grid-cols-12">
-        <div class="regla h-px bg-tinta lg:col-span-12"></div>
-        <p class="ancho text-7xl leading-none font-black text-cobalto lg:col-span-2 md:text-8xl">01</p>
-        <div class="lg:col-span-10">
-          <p class="font-mono text-[11px] uppercase text-gris">(Quiénes somos)</p>
-          <h2 data-partir class="aparecer mt-2 text-5xl leading-[.95] font-extrabold tracking-[-.04em] md:text-7xl">Sobre nosotros</h2>
-        </div>
-      </div>
-
-      <div class="mt-14 grid gap-10 lg:grid-cols-12">
-        <!-- Texto principal con letra capital -->
-        <p class="aparecer text-2xl leading-snug font-medium tracking-[-.01em] md:text-3xl lg:col-span-7 lg:col-start-3">
-          <span class="ancho float-left mt-1 mr-3 text-[5.2rem] leading-[.75] font-black text-cobalto">S</span>omos tres estudiantes de Desarrollo de Software en el Instituto Técnico Superior Especializado (ITSE), en Panamá. Este cuatrimestre empezamos desde cero: aprendimos qué es un algoritmo, a representarlo en pseudocódigo y en diagramas de flujo, y a probarlo con casos reales en PSeInt.
-        </p>
-        <div class="aparecer space-y-5 text-gris lg:col-span-3">
-          <p>Después dimos el salto a C++, donde cada detalle cuenta: tipos de datos, validar lo que escribe el usuario y probar cada caso.</p>
-          <p>Elegimos esta carrera porque nos gusta entender cómo funcionan las cosas por dentro y crear programas que resuelvan problemas de verdad. Este portafolio reúne ese camino.</p>
-          <ul class="flex flex-wrap gap-2 font-mono text-[11px] uppercase text-tinta">
-            <li class="border border-tinta px-2 py-1">📍 Panamá</li>
-            <li class="border border-tinta px-2 py-1">🎓 ITSE 2026</li>
-            <li class="border border-tinta px-2 py-1">💻 PSeInt · C++ · Web</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Integrantes: filas tipo índice; al pasar el mouse se llenan de cobalto -->
-      <ul class="mt-20 border-b border-tinta">
-        <li class="aparecer group relative overflow-hidden border-t border-tinta">
-          <span class="absolute inset-0 origin-bottom scale-y-0 bg-cobalto transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span>
-          <div class="relative grid grid-cols-12 items-center gap-2 py-5 transition-colors duration-300 group-hover:text-[#eeeae1]">
-            <span class="col-span-2 font-mono text-xs md:col-span-1">(A)</span>
-            <h3 class="ancho col-span-10 text-3xl font-black tracking-tight md:col-span-6 md:text-5xl">Kevin Doblas</h3>
-            <p class="col-span-10 col-start-3 font-mono text-xs uppercase md:col-span-4 md:col-start-auto">Estudiante de Desarrollo de Software</p>
-            <span class="hidden text-right text-2xl transition-transform duration-500 group-hover:-rotate-45 md:col-span-1 md:block">→</span>
-          </div>
-        </li>
-        <li class="aparecer group relative overflow-hidden border-t border-tinta">
-          <span class="absolute inset-0 origin-bottom scale-y-0 bg-cobalto transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span>
-          <div class="relative grid grid-cols-12 items-center gap-2 py-5 transition-colors duration-300 group-hover:text-[#eeeae1]">
-            <span class="col-span-2 font-mono text-xs md:col-span-1">(B)</span>
-            <h3 class="ancho col-span-10 text-3xl font-black tracking-tight md:col-span-6 md:text-5xl">Yenifer Guevara</h3>
-            <p class="col-span-10 col-start-3 font-mono text-xs uppercase md:col-span-4 md:col-start-auto">Estudiante de Desarrollo de Software</p>
-            <span class="hidden text-right text-2xl transition-transform duration-500 group-hover:-rotate-45 md:col-span-1 md:block">→</span>
-          </div>
-        </li>
-        <li class="aparecer group relative overflow-hidden border-t border-tinta">
-          <span class="absolute inset-0 origin-bottom scale-y-0 bg-cobalto transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span>
-          <div class="relative grid grid-cols-12 items-center gap-2 py-5 transition-colors duration-300 group-hover:text-[#eeeae1]">
-            <span class="col-span-2 font-mono text-xs md:col-span-1">(C)</span>
-            <h3 class="ancho col-span-10 text-3xl font-black tracking-tight md:col-span-6 md:text-5xl">Cristian Rios</h3>
-            <p class="col-span-10 col-start-3 font-mono text-xs uppercase md:col-span-4 md:col-start-auto">Estudiante de Desarrollo de Software</p>
-            <span class="hidden text-right text-2xl transition-transform duration-500 group-hover:-rotate-45 md:col-span-1 md:block">→</span>
-          </div>
-        </li>
+      <!-- grid: 2 columnas en celular, 3 en tableta y 4 en computadora; algunas tarjetas ocupan 2 -->
+      <ul class="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <li class="aparecer vidrio foco group col-span-2 rounded-[1.6rem] p-6 md:col-span-1 lg:col-span-2"><span class="grid size-12 place-items-center rounded-2xl bg-aqua/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🧠</span><h3 class="mt-4 font-titulo text-xl font-semibold">Pensamiento algorítmico</h3><p class="mt-1 text-sm text-suave">Dividir un problema en pasos ordenados y finitos.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-cielo/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">📝</span><h3 class="mt-4 font-titulo text-xl font-semibold">Pseudocódigo en PSeInt</h3><p class="mt-1 text-sm text-suave">Escribir y ejecutar algoritmos con el perfil Flexible.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-coral/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🔷</span><h3 class="mt-4 font-titulo text-xl font-semibold">Diagramas de flujo</h3><p class="mt-1 text-sm text-suave">Óvalos, rombos y flechas para ver la lógica completa.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-lima/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🔀</span><h3 class="mt-4 font-titulo text-xl font-semibold">Condicionales</h3><p class="mt-1 text-sm text-suave">Si / SiNo independientes y anidados, en el orden correcto.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-aqua/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🔁</span><h3 class="mt-4 font-titulo text-xl font-semibold">Ciclos</h3><p class="mt-1 text-sm text-suave">Para, Mientras y do-while para repetir y validar datos.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-cielo/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">📦</span><h3 class="mt-4 font-titulo text-xl font-semibold">Vectores y arreglos</h3><p class="mt-1 text-sm text-suave">Guardar muchos datos y recorrerlos con un índice.</p></li>
+        <li class="aparecer vidrio foco group col-span-2 rounded-[1.6rem] p-6 md:col-span-1 lg:col-span-2"><span class="grid size-12 place-items-center rounded-2xl bg-coral/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">⚙️</span><h3 class="mt-4 font-titulo text-xl font-semibold">C++</h3><p class="mt-1 text-sm text-suave">Funciones, tipos de datos, cin/cout y validación de entradas.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-lima/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🧪</span><h3 class="mt-4 font-titulo text-xl font-semibold">Pruebas y trazado</h3><p class="mt-1 text-sm text-suave">Casos de prueba y pruebas de escritorio línea por línea.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-aqua/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🌐</span><h3 class="mt-4 font-titulo text-xl font-semibold">HTML, Tailwind y JS</h3><p class="mt-1 text-sm text-suave">Esta misma página: estructura, estilo y comportamiento.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-cielo/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🌿</span><h3 class="mt-4 font-titulo text-xl font-semibold">Git, GitHub y Vercel</h3><p class="mt-1 text-sm text-suave">Versiones con commits y publicación automática.</p></li>
+        <li class="aparecer vidrio foco group rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-coral/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">🤖</span><h3 class="mt-4 font-titulo text-xl font-semibold">IA responsable</h3><p class="mt-1 text-sm text-suave">Usar la IA como tutor y revisar lo que produce.</p></li>
+        <li class="aparecer vidrio foco group col-span-2 rounded-[1.6rem] p-6 md:col-span-3 lg:col-span-4"><div class="flex flex-col gap-4 sm:flex-row sm:items-center"><span class="grid size-12 flex-none place-items-center rounded-2xl bg-lima/15 text-2xl transition group-hover:scale-110 group-hover:rotate-6">📄</span><div><h3 class="font-titulo text-xl font-semibold">Documentación</h3><p class="mt-1 text-sm text-suave">Informes en Word con capturas y presentaciones en PowerPoint.</p></div></div></li>
       </ul>
     </section>
 
-    <!-- ===== 3. HABILIDADES: tabla suiza de 12 celdas ===== -->
-    <section id="habilidades" data-nombre="Habilidades" class="relative bg-panel py-24 md:py-36">
-      <!-- Número gigante de fondo que se mueve con el scroll (parallax) -->
-      <p data-vel="-0.15" class="contorno ancho pointer-events-none absolute top-10 right-0 text-[34vw] leading-none font-black opacity-20 select-none" aria-hidden="true">12</p>
-      <div class="relative mx-auto max-w-[1400px] px-5 md:px-8">
-        <div class="aparecer grid gap-6 lg:grid-cols-12">
-          <div class="regla h-px bg-tinta lg:col-span-12"></div>
-          <p class="ancho text-7xl leading-none font-black text-cobalto lg:col-span-2 md:text-8xl">02</p>
-          <div class="lg:col-span-6">
-            <p class="font-mono text-[11px] uppercase text-gris">(Lo que sabemos hacer)</p>
-            <h2 data-partir class="aparecer mt-2 text-5xl leading-[.95] font-extrabold tracking-[-.04em] md:text-7xl">Habilidades digitales</h2>
-          </div>
-          <p class="text-gris lg:col-span-3 lg:col-start-10 lg:self-end">Doce cosas que hoy sabemos hacer y que en septiembre no sabíamos.</p>
-        </div>
-        <!-- grid: 1 columna en celular, 2 en tableta y 4 en computadora -->
-        <ul class="mt-14 grid border-t border-l border-tinta sm:grid-cols-2 lg:grid-cols-4">
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">01 — 🧠</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Pensamiento algorítmico</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Dividir un problema en pasos ordenados y finitos.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">02 — 📝</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Pseudocódigo en PSeInt</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Escribir y ejecutar algoritmos con el perfil Flexible.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">03 — 🔷</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Diagramas de flujo</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Óvalos, rombos y flechas para ver la lógica completa.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">04 — 🔀</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Condicionales</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Si / SiNo independientes y anidados, en el orden correcto.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">05 — 🔁</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Ciclos</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Para, Mientras y do-while para repetir y validar datos.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">06 — 📦</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Vectores y arreglos</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Guardar muchos datos y recorrerlos con un índice.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">07 — ⚙️</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">C++</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Funciones, tipos de datos, cin/cout y validación de entradas.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">08 — 🧪</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Pruebas y trazado</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Casos de prueba y pruebas de escritorio línea por línea.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">09 — 🌐</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">HTML, Tailwind y JS</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Esta misma página: estructura, estilo y comportamiento.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">10 — 🌿</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Git, GitHub y Vercel</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Versiones con commits y publicación automática.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">11 — 🤖</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">IA responsable</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Usar la IA como tutor y revisar lo que produce.</p></div></li>
-          <li class="aparecer group relative overflow-hidden border-r border-b border-tinta"><span class="absolute inset-0 origin-bottom scale-y-0 bg-tinta transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-y-100"></span><div class="relative flex min-h-56 flex-col p-5 transition-colors group-hover:text-papel"><span class="font-mono text-xs group-hover:text-lima">12 — 📄</span><h3 class="ancho mt-auto text-2xl leading-tight font-black tracking-tight">Documentación</h3><p class="mt-2 text-sm text-gris group-hover:text-papel/70">Informes en Word con capturas y presentaciones en PowerPoint.</p></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== 4. EVIDENCIAS: unidades con numeral romano fijo y tarjetas a la derecha ===== -->
-    <section id="evidencias" data-nombre="Evidencias" class="mx-auto max-w-[1400px] px-5 py-24 md:px-8 md:py-36">
-      <div class="aparecer grid gap-6 lg:grid-cols-12">
-        <div class="regla h-px bg-tinta lg:col-span-12"></div>
-        <p class="ancho text-7xl leading-none font-black text-cobalto lg:col-span-2 md:text-8xl">03</p>
-        <div class="lg:col-span-6">
-          <p class="font-mono text-[11px] uppercase text-gris">(Nuestro trabajo)</p>
-          <h2 data-partir class="aparecer mt-2 text-5xl leading-[.95] font-extrabold tracking-[-.04em] md:text-7xl">Mis evidencias</h2>
-        </div>
-        <p class="text-gris lg:col-span-3 lg:col-start-10 lg:self-end">Cada tarjeta abre el PDF original del trabajo. Usa los botones para filtrar por unidad.</p>
+    <!-- ===== 4. EVIDENCIAS: pestañas por unidad y tarjetas con inclinación 3D ===== -->
+    <section id="evidencias" class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div class="aparecer text-center">
+        <span class="inline-grid size-12 place-items-center rounded-2xl border border-aqua/40 bg-aqua/10 font-mono text-sm text-acento">03</span>
+        <h2 class="mt-4 font-titulo text-4xl font-extrabold tracking-tight md:text-6xl">Mis evidencias</h2>
+        <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-aqua via-cielo to-coral"></div>
+        <p class="mx-auto mt-4 max-w-2xl text-suave">Cada tarjeta abre el PDF original del trabajo. Usa las pestañas para filtrar por unidad.</p>
       </div>
 
-      <!-- Botones de filtro (JavaScript lee data-filtro) -->
-      <div id="filtros" class="aparecer mt-10 flex flex-wrap gap-2 font-mono text-xs uppercase" role="group" aria-label="Filtrar evidencias por unidad">
-        <button type="button" data-filtro="todas" class="filtro rounded-full border border-tinta px-4 py-2 transition-colors">Todas <sup>09</sup></button>
-        <button type="button" data-filtro="1" class="filtro rounded-full border border-tinta px-4 py-2 transition-colors">I · Algoritmos <sup>02</sup></button>
-        <button type="button" data-filtro="2" class="filtro rounded-full border border-tinta px-4 py-2 transition-colors">II · Condicionales <sup>03</sup></button>
-        <button type="button" data-filtro="3" class="filtro rounded-full border border-tinta px-4 py-2 transition-colors">III · Vectores <sup>01</sup></button>
-        <button type="button" data-filtro="4" class="filtro rounded-full border border-tinta px-4 py-2 transition-colors">IV · C++ <sup>02</sup></button>
-        <button type="button" data-filtro="5" class="filtro rounded-full border border-tinta px-4 py-2 transition-colors">V · Creación de contenido <sup>01</sup></button>
+      <!-- Pestañas de filtro (JavaScript lee data-filtro) -->
+      <div id="filtros" class="aparecer vidrio mx-auto mt-8 flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-3xl p-1.5 text-sm" role="group" aria-label="Filtrar evidencias por unidad">
+        <button type="button" data-filtro="todas" class="filtro rounded-2xl px-4 py-2 transition">Todas</button>
+        <button type="button" data-filtro="1" class="filtro rounded-2xl px-4 py-2 transition">I · Algoritmos</button>
+        <button type="button" data-filtro="2" class="filtro rounded-2xl px-4 py-2 transition">II · Condicionales</button>
+        <button type="button" data-filtro="3" class="filtro rounded-2xl px-4 py-2 transition">III · Vectores</button>
+        <button type="button" data-filtro="4" class="filtro rounded-2xl px-4 py-2 transition">IV · C++</button>
+        <button type="button" data-filtro="5" class="filtro rounded-2xl px-4 py-2 transition">V · Contenido</button>
       </div>
 
       <!-- Unidad I -->
-      <div class="grupo-unidad mt-16 grid gap-8 border-t border-tinta pt-8 lg:grid-cols-12" data-unidad="1">
-        <div class="lg:col-span-3"><div class="lg:sticky lg:top-24">
-          <p class="font-mono text-[11px] uppercase text-gris">(Unidad)</p>
-          <p class="ancho text-[7rem] leading-[.8] font-black text-cobalto md:text-[9rem]">I</p>
-          <h3 class="mt-3 text-2xl font-extrabold tracking-tight">Pensamiento algorítmico</h3>
-          <p class="mt-1 font-mono text-xs uppercase text-gris">2 evidencias</p>
-        </div></div>
-        <div class="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:col-span-9">
-          <article class="aparecer group flex flex-col">
-            <a href="docs/investigacion-1-pensamiento-algoritmico.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-white"><img src="img/ev-investigacion-1.jpg" alt="Diagrama de flujo del precio de una entrada de cine con descuento estudiantil" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Investigación</span><span>23.09.2026</span></div>
-            <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight">Investigación 1: Pensamiento algorítmico</h4>
-            <p class="mt-2 text-gris">Qué es un algoritmo, sus tres representaciones, programación estructurada, paradigmas y su lugar en el mercado laboral.</p>
-            <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>Un algoritmo es explicarle a alguien, paso a paso y sin ambigüedad, cómo resolver algo; primero se piensa y después se programa.</p>
-            <a href="docs/investigacion-1-pensamiento-algoritmico.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
+      <div class="grupo-unidad mt-14" data-unidad="1">
+        <h3 class="aparecer mb-5 flex items-center gap-3 font-titulo text-2xl font-semibold"><span class="rounded-xl bg-aqua px-2.5 py-1 font-mono text-xs font-semibold text-abismo">UNIDAD I</span> Pensamiento algorítmico <span class="h-px flex-1 bg-gradient-to-r from-aqua/50 to-transparent"></span></h3>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="aparecer vidrio foco inclinar group flex flex-col overflow-hidden rounded-[1.6rem]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-white"><img src="img/ev-investigacion-1.jpg" alt="Diagrama de flujo del precio de una entrada de cine con descuento estudiantil" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Investigación</span></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-suave">23 de septiembre de 2026</p>
+              <h4 class="mt-1 font-titulo text-xl font-semibold">Investigación 1: Pensamiento algorítmico</h4>
+              <p class="mt-2 text-sm text-suave">Qué es un algoritmo, sus tres representaciones, programación estructurada, paradigmas y su lugar en el mercado laboral.</p>
+              <p class="mt-3 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> un algoritmo es explicarle a alguien, paso a paso y sin ambigüedad, cómo resolver algo; primero se piensa y después se programa.</p>
+              <a href="docs/investigacion-1-pensamiento-algoritmico.pdf" target="_blank" rel="noopener" class="mt-auto flex items-center justify-between pt-4 font-semibold text-acento">Ver evidencia <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
+            </div>
           </article>
-          <article class="aparecer group flex flex-col md:mt-24">
-            <a href="docs/taller-1-calculadora-factura.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-white"><img src="img/ev-taller-1.jpg" alt="Código de la calculadora matemática en el editor de PSeInt" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Taller N°1</span><span>10.2026</span></div>
-            <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight">Calculadora y factura con ITBMS</h4>
-            <p class="mt-2 text-gris">Dos programas en PSeInt: una operación combinada (num1 + num2) × (num3 + num4) y una factura de 5 productos con el 7 % de ITBMS.</p>
-            <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>El flujo entrada → proceso → salida, y que el orden de las instrucciones cambia el resultado.</p>
-            <a href="docs/taller-1-calculadora-factura.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
-          </article>
-        </div>
-      </div>
-
-      <!-- Unidad II -->
-      <div class="grupo-unidad mt-16 grid gap-8 border-t border-tinta pt-8 lg:grid-cols-12" data-unidad="2">
-        <div class="lg:col-span-3"><div class="lg:sticky lg:top-24">
-          <p class="font-mono text-[11px] uppercase text-gris">(Unidad)</p>
-          <p class="ancho text-[7rem] leading-[.8] font-black text-cobalto md:text-[9rem]">II</p>
-          <h3 class="mt-3 text-2xl font-extrabold tracking-tight">Estructuras condicionales</h3>
-          <p class="mt-1 font-mono text-xs uppercase text-gris">3 evidencias</p>
-        </div></div>
-        <div class="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:col-span-9">
-          <article class="aparecer group flex flex-col">
-            <a href="docs/taller-2-condicionales.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-white"><img src="img/ev-taller-2.jpg" alt="Código del verificador de aprobación con Si y SiNo en PSeInt" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Taller 2</span><span>12.10.2026</span></div>
-            <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight">Aprobación y calificación por letras</h4>
-            <p class="mt-2 text-gris">Un verificador de aprobado/reprobado (nota ≥ 71) y un sistema de letras A–F con cinco ramas probadas una por una.</p>
-            <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>El orden de las condiciones importa: si pregunto primero por nota ≥ 60, un 95 recibiría una D.</p>
-            <a href="docs/taller-2-condicionales.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
-          </article>
-          <article class="aparecer group flex flex-col md:mt-24">
-            <a href="docs/taller-3-decisiones-anidadas.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-white"><img src="img/ev-taller-3.jpg" alt="Diagrama de flujo con dos decisiones seguidas: descuento y envío" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Taller 3</span><span>30 pts</span></div>
-            <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight">Compra con descuentos y préstamo bancario</h4>
-            <p class="mt-2 text-gris">Decisiones independientes (descuento y envío gratis) frente a decisiones anidadas (edad → capacidad de pago → monto → historial).</p>
-            <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>Cuándo una decisión depende de otra (anidar) y cuándo no (una después de la otra).</p>
-            <a href="docs/taller-3-decisiones-anidadas.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
-          </article>
-          <article class="aparecer group flex flex-col">
-            <a href="docs/taller-4-cine-pantalla-grande.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-white"><img src="img/ev-taller-4.jpg" alt="Código de la dulcería del cine en el editor de PSeInt" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Taller 4</span><span>HDI2000</span></div>
-            <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight">Cine "Pantalla Grande"</h4>
-            <p class="mt-2 text-gris">Dulcería con descuento por monto y taquilla con precio por sala, edad, día miércoles y cargo de servicio, con diagramas de flujo.</p>
-            <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>Probar justo el valor límite ($10) y usar Mayusculas() para que "vip" y "VIP" funcionen igual.</p>
-            <a href="docs/taller-4-cine-pantalla-grande.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
-          </article>
-        </div>
-      </div>
-
-      <!-- Unidad III -->
-      <div class="grupo-unidad mt-16 grid gap-8 border-t border-tinta pt-8 lg:grid-cols-12" data-unidad="3">
-        <div class="lg:col-span-3"><div class="lg:sticky lg:top-24">
-          <p class="font-mono text-[11px] uppercase text-gris">(Unidad)</p>
-          <p class="ancho text-[7rem] leading-[.8] font-black text-cobalto md:text-[9rem]">III</p>
-          <h3 class="mt-3 text-2xl font-extrabold tracking-tight">Vectores y ciclos</h3>
-          <p class="mt-1 font-mono text-xs uppercase text-gris">1 evidencia</p>
-        </div></div>
-        <div class="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:col-span-9">
-          <article class="aparecer group flex flex-col md:col-span-2 md:grid md:grid-cols-2 md:gap-x-6">
-            <a href="docs/practica-vectores-pseint.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-white"><img src="img/ev-vectores.jpg" alt="Código del ejercicio de temperaturas de la semana con un vector en PSeInt" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="flex flex-col md:justify-end">
-              <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Práctica</span><span>13.10.2026</span></div>
-              <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight md:text-3xl">Vectores: temperaturas, radar y asientos de cine</h4>
-              <p class="mt-2 text-gris">Tres ejercicios con ciclo Para: mayor y menor temperatura, vectores paralelos de placas y velocidades, y venta de 10 asientos.</p>
-              <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>Validar que el índice exista (1 a 10) antes de usarlo para leer el vector.</p>
-              <a href="docs/practica-vectores-pseint.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
+          <article class="aparecer vidrio foco inclinar group flex flex-col overflow-hidden rounded-[1.6rem]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-white"><img src="img/ev-taller-1.jpg" alt="Código de la calculadora matemática en el editor de PSeInt" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Taller N°1</span></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-suave">Octubre de 2026</p>
+              <h4 class="mt-1 font-titulo text-xl font-semibold">Calculadora y factura con ITBMS</h4>
+              <p class="mt-2 text-sm text-suave">Dos programas en PSeInt: una operación combinada (num1 + num2) × (num3 + num4) y una factura de 5 productos con el 7 % de ITBMS.</p>
+              <p class="mt-3 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> el flujo entrada → proceso → salida, y que el orden de las instrucciones cambia el resultado.</p>
+              <a href="docs/taller-1-calculadora-factura.pdf" target="_blank" rel="noopener" class="mt-auto flex items-center justify-between pt-4 font-semibold text-acento">Ver evidencia <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
             </div>
           </article>
         </div>
       </div>
 
-      <!-- Unidad IV -->
-      <div class="grupo-unidad mt-16 grid gap-8 border-t border-tinta pt-8 lg:grid-cols-12" data-unidad="4">
-        <div class="lg:col-span-3"><div class="lg:sticky lg:top-24">
-          <p class="font-mono text-[11px] uppercase text-gris">(Unidad)</p>
-          <p class="ancho text-[7rem] leading-[.8] font-black text-cobalto md:text-[9rem]">IV</p>
-          <h3 class="mt-3 text-2xl font-extrabold tracking-tight">Programación en C++</h3>
-          <p class="mt-1 font-mono text-xs uppercase text-gris">2 evidencias</p>
-        </div></div>
-        <div class="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:col-span-9">
-          <article class="aparecer group flex flex-col">
-            <a href="docs/investigacion-grupal-cpp-cajero.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-[#2b1a12]"><img src="img/ev-grupal-cpp.jpg" alt="Portada de la presentación C++ y el pensamiento computacional" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Investigación grupal</span><span>19.10.2026</span></div>
-            <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight">C++ y el pensamiento computacional</h4>
-            <p class="mt-2 text-gris">Cajero de cafetería: descomposición, patrones y abstracción, del pseudocódigo al código C++ con trazado y 3 casos de prueba.</p>
-            <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>cin corta el texto en el primer espacio; para leer "Cafe con leche" hace falta getline.</p>
-            <a href="docs/investigacion-grupal-cpp-cajero.pdf" target="_blank" rel="noopener" class="mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
+      <!-- Unidad II -->
+      <div class="grupo-unidad mt-14" data-unidad="2">
+        <h3 class="aparecer mb-5 flex items-center gap-3 font-titulo text-2xl font-semibold"><span class="rounded-xl bg-cielo px-2.5 py-1 font-mono text-xs font-semibold text-abismo">UNIDAD II</span> Estructuras condicionales <span class="h-px flex-1 bg-gradient-to-r from-cielo/50 to-transparent"></span></h3>
+        <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="aparecer vidrio foco inclinar group flex flex-col overflow-hidden rounded-[1.6rem]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-white"><img src="img/ev-taller-2.jpg" alt="Código del verificador de aprobación con Si y SiNo en PSeInt" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Taller 2</span></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-suave">12 de octubre de 2026</p>
+              <h4 class="mt-1 font-titulo text-xl font-semibold">Aprobación y calificación por letras</h4>
+              <p class="mt-2 text-sm text-suave">Un verificador de aprobado/reprobado (nota ≥ 71) y un sistema de letras A–F con cinco ramas probadas una por una.</p>
+              <p class="mt-3 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> el orden de las condiciones importa: si pregunto primero por nota ≥ 60, un 95 recibiría una D.</p>
+              <a href="docs/taller-2-condicionales.pdf" target="_blank" rel="noopener" class="mt-auto flex items-center justify-between pt-4 font-semibold text-acento">Ver evidencia <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
+            </div>
           </article>
-          <article class="aparecer group flex flex-col md:mt-24">
-            <a href="docs/proyecto-trivia-documento.pdf" target="_blank" rel="noopener" class="destapar block aspect-[4/3] overflow-hidden border border-tinta bg-white"><img src="img/ev-trivia-consola.jpg" alt="Consola del juego Trivia Panamá con preguntas y comodín 50/50" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Proyecto C++</span><span>16.11.2026</span></div>
-            <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight">Trivia Panamá y Tecnología</h4>
-            <p class="mt-2 text-gris">Juego de consola con dificultades, preguntas en orden aleatorio (Fisher-Yates), comodín 50/50 y ranking, con 11 funciones propias.</p>
-            <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>Dividir un programa grande en funciones pequeñas y validar cada entrada para que no se caiga.</p>
-            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2">
-              <a href="docs/proyecto-trivia-documento.pdf" target="_blank" rel="noopener" class="inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver evidencia <span>↗</span></a>
-              <a href="docs/proyecto-trivia-codigo.pdf" target="_blank" rel="noopener" class="inline-flex w-fit items-center gap-2 border-b-2 border-tinta pb-0.5 font-semibold transition-[gap] hover:gap-4">Ver código <span>↗</span></a>
+          <article class="aparecer vidrio foco inclinar group flex flex-col overflow-hidden rounded-[1.6rem]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-white"><img src="img/ev-taller-3.jpg" alt="Diagrama de flujo con dos decisiones seguidas: descuento y envío" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Taller 3 · 30 pts</span></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-suave">Decisiones independientes y anidadas</p>
+              <h4 class="mt-1 font-titulo text-xl font-semibold">Compra con descuentos y préstamo bancario</h4>
+              <p class="mt-2 text-sm text-suave">Decisiones independientes (descuento y envío gratis) frente a decisiones anidadas (edad → capacidad de pago → monto → historial).</p>
+              <p class="mt-3 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> cuándo una decisión depende de otra (anidar) y cuándo no (una después de la otra).</p>
+              <a href="docs/taller-3-decisiones-anidadas.pdf" target="_blank" rel="noopener" class="mt-auto flex items-center justify-between pt-4 font-semibold text-acento">Ver evidencia <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
+            </div>
+          </article>
+          <article class="aparecer vidrio foco inclinar group flex flex-col overflow-hidden rounded-[1.6rem]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-white"><img src="img/ev-taller-4.jpg" alt="Código de la dulcería del cine en el editor de PSeInt" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Taller 4 · HDI2000</span></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-suave">Algoritmos y diagramas de flujo</p>
+              <h4 class="mt-1 font-titulo text-xl font-semibold">Cine "Pantalla Grande"</h4>
+              <p class="mt-2 text-sm text-suave">Dulcería con descuento por monto y taquilla con precio por sala, edad, día miércoles y cargo de servicio, con diagramas de flujo.</p>
+              <p class="mt-3 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> probar justo el valor límite ($10) y usar Mayusculas() para que "vip" y "VIP" funcionen igual.</p>
+              <a href="docs/taller-4-cine-pantalla-grande.pdf" target="_blank" rel="noopener" class="mt-auto flex items-center justify-between pt-4 font-semibold text-acento">Ver evidencia <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Unidad III -->
+      <div class="grupo-unidad mt-14" data-unidad="3">
+        <h3 class="aparecer mb-5 flex items-center gap-3 font-titulo text-2xl font-semibold"><span class="rounded-xl bg-lima px-2.5 py-1 font-mono text-xs font-semibold text-abismo">UNIDAD III</span> Vectores y ciclos <span class="h-px flex-1 bg-gradient-to-r from-lima/50 to-transparent"></span></h3>
+        <article class="aparecer vidrio foco group grid overflow-hidden rounded-[1.6rem] md:grid-cols-2">
+          <div class="relative aspect-[16/10] overflow-hidden bg-white md:aspect-auto md:min-h-72"><img src="img/ev-vectores.jpg" alt="Código del ejercicio de temperaturas de la semana con un vector en PSeInt" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110 md:absolute md:inset-0"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Práctica</span></div>
+          <div class="flex flex-col p-6 md:p-8">
+            <p class="text-xs text-suave">13 de octubre de 2026</p>
+            <h4 class="mt-1 font-titulo text-2xl font-semibold">Vectores: temperaturas, radar y asientos de cine</h4>
+            <p class="mt-2 text-suave">Tres ejercicios con ciclo Para: mayor y menor temperatura, vectores paralelos de placas y velocidades, y venta de 10 asientos.</p>
+            <p class="mt-4 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> validar que el índice exista (1 a 10) antes de usarlo para leer el vector.</p>
+            <a href="docs/practica-vectores-pseint.pdf" target="_blank" rel="noopener" class="mt-auto flex items-center justify-between pt-5 font-semibold text-acento">Ver evidencia <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Unidad IV -->
+      <div class="grupo-unidad mt-14" data-unidad="4">
+        <h3 class="aparecer mb-5 flex items-center gap-3 font-titulo text-2xl font-semibold"><span class="rounded-xl bg-coral px-2.5 py-1 font-mono text-xs font-semibold text-abismo">UNIDAD IV</span> Programación en C++ <span class="h-px flex-1 bg-gradient-to-r from-coral/50 to-transparent"></span></h3>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article class="aparecer vidrio foco inclinar group flex flex-col overflow-hidden rounded-[1.6rem]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-[#2b1a12]"><img src="img/ev-grupal-cpp.jpg" alt="Portada de la presentación C++ y el pensamiento computacional" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Investigación grupal</span></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-suave">19 de octubre de 2026</p>
+              <h4 class="mt-1 font-titulo text-xl font-semibold">C++ y el pensamiento computacional</h4>
+              <p class="mt-2 text-sm text-suave">Cajero de cafetería: descomposición, patrones y abstracción, del pseudocódigo al código C++ con trazado y 3 casos de prueba.</p>
+              <p class="mt-3 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> cin corta el texto en el primer espacio; para leer "Cafe con leche" hace falta getline.</p>
+              <a href="docs/investigacion-grupal-cpp-cajero.pdf" target="_blank" rel="noopener" class="mt-auto flex items-center justify-between pt-4 font-semibold text-acento">Ver evidencia <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
+            </div>
+          </article>
+          <article class="aparecer vidrio foco inclinar group flex flex-col overflow-hidden rounded-[1.6rem]">
+            <div class="relative aspect-[16/10] overflow-hidden bg-white"><img src="img/ev-trivia-consola.jpg" alt="Consola del juego Trivia Panamá con preguntas y comodín 50/50" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Proyecto C++</span></div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs text-suave">16 de noviembre de 2026</p>
+              <h4 class="mt-1 font-titulo text-xl font-semibold">Trivia Panamá y Tecnología</h4>
+              <p class="mt-2 text-sm text-suave">Juego de consola con dificultades, preguntas en orden aleatorio (Fisher-Yates), comodín 50/50 y ranking, con 11 funciones propias.</p>
+              <p class="mt-3 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> dividir un programa grande en funciones pequeñas y validar cada entrada para que no se caiga.</p>
+              <div class="mt-auto flex flex-wrap gap-2 pt-4">
+                <a href="docs/proyecto-trivia-documento.pdf" target="_blank" rel="noopener" class="rounded-2xl bg-aqua px-4 py-2 text-sm font-bold text-abismo transition hover:-translate-y-0.5">Ver evidencia ↗</a>
+                <a href="docs/proyecto-trivia-codigo.pdf" target="_blank" rel="noopener" class="rounded-2xl border border-borde px-4 py-2 text-sm font-semibold transition hover:border-aqua hover:text-acento">Ver código ↗</a>
+              </div>
             </div>
           </article>
         </div>
       </div>
 
       <!-- Unidad V -->
-      <div class="grupo-unidad mt-16 grid gap-8 border-t border-tinta pt-8 lg:grid-cols-12" data-unidad="5">
-        <div class="lg:col-span-3"><div class="lg:sticky lg:top-24">
-          <p class="font-mono text-[11px] uppercase text-gris">(Unidad)</p>
-          <p class="ancho text-[7rem] leading-[.8] font-black text-cobalto md:text-[9rem]">V</p>
-          <h3 class="mt-3 text-2xl font-extrabold tracking-tight">Creación de contenido</h3>
-          <p class="mt-1 font-mono text-xs uppercase text-gris">1 evidencia</p>
-        </div></div>
-        <div class="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:col-span-9">
-          <article class="aparecer group flex flex-col md:col-span-2 md:grid md:grid-cols-2 md:gap-x-6">
-            <a href="https://github.com/USUARIO-GITHUB/portafolio" target="_blank" rel="noopener" class="enlace-repo destapar block aspect-[4/3] overflow-hidden border border-tinta bg-papel"><img src="img/ev-portafolio.jpg" alt="Captura de la portada de este portafolio web" loading="lazy" class="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"></a>
-            <div class="flex flex-col md:justify-end">
-              <div class="mt-4 flex items-baseline justify-between border-b border-linea pb-2 font-mono text-[11px] uppercase text-gris"><span>Proyecto final</span><span>12.2026</span></div>
-              <h4 class="ancho mt-3 text-2xl leading-tight font-black tracking-tight md:text-3xl">Este portafolio web</h4>
-              <p class="mt-2 text-gris">Landing page con HTML, Tailwind CSS y JavaScript, versionada con Git, guardada en GitHub y publicada en Vercel.</p>
-              <p class="mt-4 text-[15px]"><span class="marcador font-mono text-[11px] font-semibold uppercase">Lo que aprendí</span><br>Cada git push publica una versión nueva; y los nombres de archivo deben coincidir exactamente.</p>
-              <a href="https://github.com/USUARIO-GITHUB/portafolio" target="_blank" rel="noopener" class="enlace-repo mt-5 inline-flex w-fit items-center gap-2 border-b-2 border-cobalto pb-0.5 font-semibold text-cobalto transition-[gap] hover:gap-4">Ver repositorio <span>↗</span></a>
-            </div>
-          </article>
-        </div>
+      <div class="grupo-unidad mt-14" data-unidad="5">
+        <h3 class="aparecer mb-5 flex items-center gap-3 font-titulo text-2xl font-semibold"><span class="rounded-xl bg-gradient-to-r from-aqua to-coral px-2.5 py-1 font-mono text-xs font-semibold text-abismo">UNIDAD V</span> Creación de contenido <span class="h-px flex-1 bg-gradient-to-r from-aqua/50 to-transparent"></span></h3>
+        <article class="aparecer vidrio foco borde-vivo group grid overflow-hidden rounded-[1.6rem] md:grid-cols-2">
+          <div class="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-72"><img src="img/ev-portafolio.jpg" alt="Captura de la portada de este portafolio web" loading="lazy" class="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110 md:absolute md:inset-0"><span class="absolute top-3 left-3 rounded-full bg-abismo/75 px-3 py-1 text-xs text-aqua backdrop-blur">Proyecto final</span></div>
+          <div class="flex flex-col p-6 md:p-8">
+            <p class="text-xs text-suave">Diciembre de 2026</p>
+            <h4 class="mt-1 font-titulo text-2xl font-semibold">Este portafolio web</h4>
+            <p class="mt-2 text-suave">Landing page con HTML, Tailwind CSS y JavaScript, versionada con Git, guardada en GitHub y publicada en Vercel.</p>
+            <p class="mt-4 rounded-2xl bg-aqua/10 px-4 py-3 text-sm ring-1 ring-aqua/25"><b class="text-acento">💡 Lo que aprendí:</b> cada git push publica una versión nueva; y los nombres de archivo deben coincidir exactamente.</p>
+            <a href="https://github.com/USUARIO-GITHUB/portafolio" target="_blank" rel="noopener" class="enlace-repo mt-auto flex items-center justify-between pt-5 font-semibold text-acento">Ver repositorio <span class="grid size-9 place-items-center rounded-full bg-aqua/15 transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ===== 5. LÍNEA DE TIEMPO: en computadora se desplaza de lado con el scroll ===== -->
-    <section id="linea-de-tiempo" data-nombre="Historia" class="border-y border-tinta bg-panel">
-      <div id="hilo" class="relative">
-        <div class="flex flex-col justify-center overflow-hidden py-24 lg:sticky lg:top-0 lg:h-screen lg:py-0">
-          <div class="mx-auto w-full max-w-[1400px] px-5 md:px-8">
-            <div class="aparecer grid gap-6 lg:grid-cols-12">
-              <p class="ancho text-7xl leading-none font-black text-cobalto lg:col-span-2 md:text-8xl">04</p>
-              <div class="lg:col-span-7">
-                <p class="font-mono text-[11px] uppercase text-gris">(De dónde viene todo)</p>
-                <h2 data-partir class="aparecer mt-2 text-5xl leading-[.95] font-extrabold tracking-[-.04em] md:text-7xl">Historia de la computación</h2>
-              </div>
-              <p class="hidden font-mono text-xs uppercase text-gris lg:col-span-3 lg:block lg:self-end lg:text-right">Sigue bajando →</p>
-            </div>
-          </div>
-          <!-- Pista: lista ordenada; JavaScript la mueve de lado en computadora -->
-          <div class="mt-12 px-5 md:px-8 lg:pl-[max(2rem,calc((100vw-1400px)/2+2rem))]">
-            <ol id="pista" class="flex flex-col gap-10 will-change-transform lg:w-max lg:flex-row lg:gap-0">
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1642</p><h3 class="mt-4 text-xl font-extrabold">La Pascalina</h3><p class="mt-1 text-gris">Blaise Pascal construye una calculadora mecánica que suma y resta con engranajes.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1843</p><h3 class="mt-4 text-xl font-extrabold">Ada Lovelace</h3><p class="mt-1 text-gris">Publica el primer algoritmo pensado para una máquina: la Máquina Analítica de Charles Babbage.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1936</p><h3 class="mt-4 text-xl font-extrabold">La máquina de Turing</h3><p class="mt-1 text-gris">Alan Turing describe un modelo teórico que define qué problemas puede resolver un algoritmo.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1946</p><h3 class="mt-4 text-xl font-extrabold">ENIAC</h3><p class="mt-1 text-gris">Se presenta la primera computadora electrónica de propósito general: ocupaba una sala entera.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1947</p><h3 class="mt-4 text-xl font-extrabold">El transistor</h3><p class="mt-1 text-gris">Bardeen, Brattain y Shockley lo inventan en Bell Labs; reemplaza a los tubos de vacío.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1971</p><h3 class="mt-4 text-xl font-extrabold">Intel 4004</h3><p class="mt-1 text-gris">El primer microprocesador comercial: toda una CPU dentro de un solo chip.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1983</p><h3 class="mt-4 text-xl font-extrabold">Nace el nombre C++</h3><p class="mt-1 text-gris">Bjarne Stroustrup convierte su "C con clases" en C++, el lenguaje de nuestro proyecto final.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[340px] lg:pr-10"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">1991</p><h3 class="mt-4 text-xl font-extrabold">La World Wide Web</h3><p class="mt-1 text-gris">Tim Berners-Lee publica el primer sitio web, hecho con HTML, como esta página.</p></li>
-              <li class="hito aparecer border-t border-tinta pt-4 lg:w-[380px] lg:pr-[max(2rem,calc((100vw-1400px)/2+2rem))]"><p class="anio ancho contorno text-7xl leading-none font-black md:text-8xl">2022</p><h3 class="mt-4 text-xl font-extrabold">IA generativa</h3><p class="mt-1 text-gris">Llega ChatGPT y la IA empieza a escribir texto y código; hoy la usamos como tutor.</p></li>
-            </ol>
-          </div>
-          <!-- Barra de avance de la línea de tiempo -->
-          <div class="mx-auto mt-12 hidden w-full max-w-[1400px] px-5 md:px-8 lg:block">
-            <div class="h-px bg-linea"><div id="avance-tiempo" class="h-[3px] -translate-y-px origin-left scale-x-0 bg-cobalto"></div></div>
-          </div>
-        </div>
+    <!-- ===== 5. LÍNEA DE TIEMPO: zigzag con una línea que se rellena al bajar ===== -->
+    <section id="linea-de-tiempo" class="mx-auto max-w-5xl px-4 py-20 md:py-28">
+      <div class="aparecer text-center">
+        <span class="inline-grid size-12 place-items-center rounded-2xl border border-aqua/40 bg-aqua/10 font-mono text-sm text-acento">04</span>
+        <h2 class="mt-4 font-titulo text-4xl font-extrabold tracking-tight md:text-6xl">Historia de la computación</h2>
+        <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-aqua via-cielo to-coral"></div>
+      </div>
+      <div id="hilo" class="relative mt-14">
+        <!-- Línea central (gris) y su relleno de colores (lo estira JavaScript) -->
+        <div class="absolute top-0 bottom-0 left-4 w-0.5 bg-borde md:left-1/2 md:-translate-x-1/2"></div>
+        <div id="relleno-tiempo" class="absolute top-0 bottom-0 left-4 w-0.5 origin-top scale-y-0 bg-gradient-to-b from-aqua via-cielo to-coral md:left-1/2 md:-translate-x-1/2"></div>
+        <ol class="space-y-8 md:space-y-2">
+          <li class="hito aparecer relative pl-12 md:w-1/2 md:pr-12 md:pl-0 md:text-right"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:right-[-9px] md:left-auto"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1642</p><h3 class="font-titulo text-xl font-semibold">La Pascalina</h3><p class="mt-1 text-sm text-suave">Blaise Pascal construye una calculadora mecánica que suma y resta con engranajes.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:ml-auto md:w-1/2 md:pl-12"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:left-[-9px]"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1843</p><h3 class="font-titulo text-xl font-semibold">Ada Lovelace</h3><p class="mt-1 text-sm text-suave">Publica el primer algoritmo pensado para una máquina: la Máquina Analítica de Charles Babbage.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:w-1/2 md:pr-12 md:pl-0 md:text-right"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:right-[-9px] md:left-auto"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1936</p><h3 class="font-titulo text-xl font-semibold">La máquina de Turing</h3><p class="mt-1 text-sm text-suave">Alan Turing describe un modelo teórico que define qué problemas puede resolver un algoritmo.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:ml-auto md:w-1/2 md:pl-12"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:left-[-9px]"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1946</p><h3 class="font-titulo text-xl font-semibold">ENIAC</h3><p class="mt-1 text-sm text-suave">Se presenta la primera computadora electrónica de propósito general: ocupaba una sala entera.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:w-1/2 md:pr-12 md:pl-0 md:text-right"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:right-[-9px] md:left-auto"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1947</p><h3 class="font-titulo text-xl font-semibold">El transistor</h3><p class="mt-1 text-sm text-suave">Bardeen, Brattain y Shockley lo inventan en Bell Labs; reemplaza a los tubos de vacío.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:ml-auto md:w-1/2 md:pl-12"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:left-[-9px]"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1971</p><h3 class="font-titulo text-xl font-semibold">Intel 4004</h3><p class="mt-1 text-sm text-suave">El primer microprocesador comercial: toda una CPU dentro de un solo chip.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:w-1/2 md:pr-12 md:pl-0 md:text-right"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:right-[-9px] md:left-auto"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1983</p><h3 class="font-titulo text-xl font-semibold">Nace el nombre C++</h3><p class="mt-1 text-sm text-suave">Bjarne Stroustrup convierte su "C con clases" en C++, el lenguaje de nuestro proyecto final.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:ml-auto md:w-1/2 md:pl-12"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-aqua bg-noche md:left-[-9px]"></span><div class="vidrio foco rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-acento">1991</p><h3 class="font-titulo text-xl font-semibold">La World Wide Web</h3><p class="mt-1 text-sm text-suave">Tim Berners-Lee publica el primer sitio web, hecho con HTML, como esta página.</p></div></li>
+          <li class="hito aparecer relative pl-12 md:w-1/2 md:pr-12 md:pl-0 md:text-right"><span class="punto absolute top-6 left-[9px] size-4 rounded-full border-2 border-coral bg-noche md:right-[-9px] md:left-auto"></span><div class="vidrio foco borde-vivo rounded-[1.4rem] p-5"><p class="font-mono text-sm font-semibold text-coral">2022</p><h3 class="font-titulo text-xl font-semibold">IA generativa</h3><p class="mt-1 text-sm text-suave">Llega ChatGPT y la IA empieza a escribir texto y código; hoy la usamos como tutor.</p></div></li>
+        </ol>
       </div>
     </section>
 
-    <!-- ===== 6. REFLEXIÓN: bloque cobalto; las palabras se entintan con el scroll ===== -->
-    <section id="reflexion" data-nombre="Reflexión" class="bg-cobalto py-24 text-[#eeeae1] md:py-40">
-      <div class="mx-auto max-w-[1400px] px-5 md:px-8">
-        <div class="aparecer grid gap-6 lg:grid-cols-12">
-          <div class="regla h-px bg-[#eeeae1] lg:col-span-12"></div>
-          <p class="ancho text-7xl leading-none font-black lg:col-span-2 md:text-8xl">05</p>
-          <div class="lg:col-span-10">
-            <p class="font-mono text-[11px] uppercase opacity-70">(Cierre)</p>
-            <h2 data-partir class="aparecer mt-2 text-5xl leading-[.95] font-extrabold tracking-[-.04em] md:text-7xl">Lo que me llevo</h2>
-          </div>
-        </div>
-        <blockquote id="texto-reflexion" class="mt-14 lg:ml-[16.66%]">
-          <p class="text-[clamp(26px,3.6vw,52px)] leading-[1.12] font-semibold tracking-[-.025em]">Lo más útil del curso fue aprender a pensar antes de escribir código: si el algoritmo está claro, el programa sale casi solo. Lo que más nos costó fueron las condiciones anidadas y los errores pequeños de C++, como un cin que corta el texto o un decimal que no cuadra.</p>
-          <p class="mt-8 max-w-3xl text-xl leading-snug md:text-2xl">En nuestra carrera vamos a usar estas habilidades para resolver problemas reales y documentarlos bien. En este proyecto usamos la IA como tutor: nos ayudó a generar la estructura de la página y a entender cada línea, pero los textos, las evidencias y las decisiones son nuestras.</p>
-          <footer class="mt-10 font-mono text-xs uppercase">— Kevin, Yenifer y Cristian</footer>
-        </blockquote>
+    <!-- ===== 6. REFLEXIÓN ===== -->
+    <section id="reflexion" class="mx-auto max-w-5xl px-4 py-20 md:py-28">
+      <div class="aparecer text-center">
+        <span class="inline-grid size-12 place-items-center rounded-2xl border border-aqua/40 bg-aqua/10 font-mono text-sm text-acento">05</span>
+        <h2 class="mt-4 font-titulo text-4xl font-extrabold tracking-tight md:text-6xl">Lo que me llevo</h2>
+        <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-aqua via-cielo to-coral"></div>
       </div>
+      <blockquote class="aparecer vidrio foco borde-vivo relative mt-12 overflow-hidden rounded-[2rem] p-8 md:p-12">
+        <span class="pointer-events-none absolute -top-12 right-2 font-titulo text-[12rem] leading-none text-aqua/10" aria-hidden="true">”</span>
+        <p class="relative font-titulo text-xl leading-relaxed font-semibold md:text-3xl md:leading-snug">Lo más útil del curso fue aprender a pensar antes de escribir código: si el algoritmo está claro, el programa sale casi solo. Lo que más nos costó fueron las condiciones anidadas y los errores pequeños de C++, como un cin que corta el texto o un decimal que no cuadra.</p>
+        <p class="relative mt-6 text-lg text-suave">En nuestra carrera vamos a usar estas habilidades para resolver problemas reales y documentarlos bien. En este proyecto usamos la IA como tutor: nos ayudó a generar la estructura de la página y a entender cada línea, pero los textos, las evidencias y las decisiones son nuestras.</p>
+        <footer class="relative mt-8 flex items-center gap-3 text-sm text-suave">
+          <span class="flex -space-x-2"><span class="grid size-8 place-items-center rounded-full bg-aqua text-[10px] font-bold text-abismo ring-2 ring-noche">KD</span><span class="grid size-8 place-items-center rounded-full bg-lima text-[10px] font-bold text-abismo ring-2 ring-noche">YG</span><span class="grid size-8 place-items-center rounded-full bg-coral text-[10px] font-bold text-abismo ring-2 ring-noche">CR</span></span>
+          Kevin, Yenifer y Cristian
+        </footer>
+      </blockquote>
     </section>
 
     <!-- ===== EXTRA: ASÍ ESTÁ HECHA ESTA PÁGINA (explorador de código) ===== -->
-    <section id="codigo" data-nombre="Código" class="mx-auto max-w-[1400px] px-5 py-24 md:px-8 md:py-36">
-      <div class="aparecer grid gap-6 lg:grid-cols-12">
-        <div class="regla h-px bg-tinta lg:col-span-12"></div>
-        <p class="ancho text-7xl leading-none font-black text-cobalto lg:col-span-2 md:text-8xl">06</p>
-        <div class="lg:col-span-6">
-          <p class="font-mono text-[11px] uppercase text-gris">(Por dentro)</p>
-          <h2 data-partir class="aparecer mt-2 text-5xl leading-[.95] font-extrabold tracking-[-.04em] md:text-7xl">Así está hecha esta página</h2>
-        </div>
-        <p class="text-gris lg:col-span-3 lg:col-start-10 lg:self-end">El código de abajo no es una copia: JavaScript lo lee de la propia página. Haz clic en las líneas con número azul.</p>
+    <section id="codigo" class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div class="aparecer text-center">
+        <span class="inline-grid size-12 place-items-center rounded-2xl border border-aqua/40 bg-aqua/10 font-mono text-sm text-acento">06</span>
+        <h2 class="mt-4 font-titulo text-4xl font-extrabold tracking-tight md:text-6xl">Así está hecha esta página</h2>
+        <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-aqua via-cielo to-coral"></div>
+        <p class="mx-auto mt-4 max-w-3xl text-suave">El código que ves aquí no es una copia: JavaScript lo lee de la propia página en este momento. Elige un fragmento y haz clic en las líneas marcadas con <span class="text-aqua">◆</span> para ver qué hacen.</p>
       </div>
 
       <!-- Las tres piezas -->
-      <ul class="mt-14 grid border-t border-tinta md:grid-cols-3">
-        <li class="aparecer border-b border-tinta py-6 md:border-r md:border-b-0 md:pr-6"><p class="font-mono text-xs text-cobalto">index.html</p><h3 class="ancho mt-2 text-3xl font-black tracking-tight">HTML</h3><p class="mt-1 font-semibold">El esqueleto.</p><p class="mt-1 text-gris">Define qué hay en la página: secciones, títulos, tarjetas, enlaces e imágenes.</p></li>
-        <li class="aparecer border-b border-tinta py-6 md:border-r md:border-b-0 md:px-6"><p class="font-mono text-xs text-cobalto">class="…"</p><h3 class="ancho mt-2 text-3xl font-black tracking-tight">Tailwind</h3><p class="mt-1 font-semibold">La apariencia.</p><p class="mt-1 text-gris">Clases ya hechas que se escriben dentro del HTML: colores, tamaños, columnas.</p></li>
-        <li class="aparecer py-6 md:pl-6"><p class="font-mono text-xs text-cobalto">js/main.js</p><h3 class="ancho mt-2 text-3xl font-black tracking-tight">JavaScript</h3><p class="mt-1 font-semibold">El comportamiento.</p><p class="mt-1 text-gris">Abre el menú, filtra evidencias, cambia el tema y mueve la página con el scroll.</p></li>
+      <ul class="mt-10 grid gap-4 md:grid-cols-3">
+        <li class="aparecer vidrio foco inclinar rounded-[1.6rem] p-6"><p class="font-mono text-sm text-coral">index.html</p><h3 class="mt-1 font-titulo text-xl font-semibold">HTML = el esqueleto</h3><p class="mt-1 text-sm text-suave">Define qué hay en la página: secciones, títulos, tarjetas, enlaces e imágenes.</p></li>
+        <li class="aparecer vidrio foco inclinar rounded-[1.6rem] p-6"><p class="font-mono text-sm text-cielo">class="…"</p><h3 class="mt-1 font-titulo text-xl font-semibold">Tailwind = la apariencia</h3><p class="mt-1 text-sm text-suave">Clases ya hechas que se escriben dentro del HTML: colores, tamaños, columnas.</p></li>
+        <li class="aparecer vidrio foco inclinar rounded-[1.6rem] p-6"><p class="font-mono text-sm text-aqua">js/main.js</p><h3 class="mt-1 font-titulo text-xl font-semibold">JavaScript = el comportamiento</h3><p class="mt-1 text-sm text-suave">Abre el menú, filtra evidencias, cambia el tema y anima la aurora del fondo.</p></li>
       </ul>
 
-      <!-- Explorador: índice de fragmentos + hoja de código + nota -->
-      <div class="aparecer mt-12 grid gap-6 lg:grid-cols-12">
-        <div class="min-w-0 lg:col-span-3">
-          <p class="mb-3 font-mono text-[11px] uppercase text-gris">(Índice de fragmentos)</p>
-          <div id="lista-fragmentos" class="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-tinta" role="tablist" aria-label="Fragmentos de código"></div>
-        </div>
-        <div class="min-w-0 lg:col-span-9">
-          <div class="border border-tinta bg-[#f7f5f0] text-[#121212]">
-            <div class="flex items-center gap-3 border-b border-[#121212] px-4 py-2.5 font-mono text-xs uppercase">
-              <span class="size-2.5 bg-[#2337ff]"></span>
-              <span id="nombre-archivo" class="truncate">index.html</span>
-              <button id="btn-copiar" type="button" class="ml-auto border border-[#121212] px-2.5 py-1 transition-colors hover:bg-[#121212] hover:text-[#f7f5f0]">Copiar</button>
-            </div>
-            <pre id="codigo-vista" class="max-h-[440px] overflow-auto py-3 font-mono text-[12.5px] leading-6"></pre>
+      <!-- Pestañas de fragmentos (las crea JavaScript) -->
+      <div id="lista-fragmentos" class="aparecer mt-8 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Fragmentos de código"></div>
+
+      <!-- Editor + nota al lado -->
+      <div class="aparecer mt-3 grid gap-4 lg:grid-cols-3">
+        <div class="min-w-0 overflow-hidden rounded-[1.6rem] border border-aqua/20 bg-[#021012]/95 text-[#e8fbf6] shadow-[0_30px_80px_-30px_rgba(62,230,193,.35)] lg:col-span-2">
+          <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+            <span class="size-3 rounded-full bg-coral"></span><span class="size-3 rounded-full bg-lima"></span><span class="size-3 rounded-full bg-aqua"></span>
+            <span id="nombre-archivo" class="ml-2 truncate font-mono text-xs text-white/60">index.html</span>
+            <button id="btn-copiar" type="button" class="ml-auto rounded-xl border border-white/15 px-3 py-1 text-xs text-white/80 transition hover:border-aqua hover:text-aqua">Copiar</button>
           </div>
-          <div id="nota-codigo" class="mt-0 border-x border-b border-tinta bg-lima p-5 text-[#121212]" aria-live="polite"></div>
+          <pre id="codigo-vista" class="max-h-[460px] overflow-auto py-3 font-mono text-[12.5px] leading-6"></pre>
         </div>
+        <div id="nota-codigo" class="vidrio borde-vivo self-start rounded-[1.6rem] p-6 lg:sticky lg:top-24" aria-live="polite"></div>
       </div>
 
       <!-- Herramientas: traductor de clases Tailwind e inspector -->
-      <div class="mt-12 grid border-t border-tinta md:grid-cols-2">
-        <div class="aparecer border-b border-tinta py-8 md:border-r md:border-b-0 md:pr-8">
-          <p class="font-mono text-[11px] uppercase text-gris">(Herramienta 1)</p>
-          <h3 class="ancho mt-2 text-3xl font-black tracking-tight">Traductor de clases Tailwind</h3>
-          <p class="mt-2 text-gris">Escribe una clase (por ejemplo <code class="font-mono text-cobalto">md:grid-cols-3</code>) y te digo qué hace.</p>
-          <input id="entrada-clase" type="text" value="hover:bg-cobalto/15" spellcheck="false" autocomplete="off" class="mt-4 w-full border-b-2 border-tinta bg-transparent py-2.5 font-mono text-lg outline-none focus:border-cobalto" aria-label="Clase de Tailwind a traducir">
-          <div id="salida-clase" class="mt-4 min-h-[3em] space-y-1"></div>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="aparecer vidrio foco rounded-[1.6rem] p-6">
+          <h3 class="font-titulo text-xl font-semibold">🔤 Traductor de clases Tailwind</h3>
+          <p class="mt-1 text-sm text-suave">Escribe una clase (por ejemplo <code class="font-mono text-acento">md:grid-cols-3</code>) y te digo qué hace.</p>
+          <input id="entrada-clase" type="text" value="hover:bg-aqua/10" spellcheck="false" autocomplete="off" class="mt-4 w-full rounded-2xl border border-borde bg-transparent px-4 py-3 font-mono text-sm outline-none focus:border-aqua focus:shadow-[0_0_0_4px_rgba(62,230,193,.15)]" aria-label="Clase de Tailwind a traducir">
+          <div id="salida-clase" class="mt-3 min-h-[3em] space-y-1 text-sm"></div>
         </div>
-        <div class="aparecer py-8 md:pl-8">
-          <p class="font-mono text-[11px] uppercase text-gris">(Herramienta 2)</p>
-          <h3 class="ancho mt-2 text-3xl font-black tracking-tight">Modo inspector</h3>
-          <p class="mt-2 text-gris">Actívalo y pasa el mouse (o toca) cualquier parte de la página: verás su etiqueta HTML y sus clases traducidas. Tecla <kbd class="border border-tinta px-1.5 font-mono text-xs">Esc</kbd> para salir.</p>
-          <button id="btn-inspector" type="button" class="boton group relative mt-6 inline-flex items-center gap-3 overflow-hidden rounded-full bg-cobalto px-6 py-3.5 font-semibold text-[#eeeae1]" aria-pressed="false">
-            <span class="absolute inset-0 translate-y-full rounded-full bg-tinta transition-transform duration-500 group-hover:translate-y-0"></span>
-            <span class="relative texto-inspector">Activar inspector</span><span class="relative">⌖</span>
-          </button>
+        <div class="aparecer vidrio foco rounded-[1.6rem] p-6">
+          <h3 class="font-titulo text-xl font-semibold">🔍 Modo inspector</h3>
+          <p class="mt-1 text-sm text-suave">Actívalo y pasa el mouse (o toca) cualquier parte de la página: verás su etiqueta HTML y sus clases traducidas. Tecla <kbd class="rounded border border-borde px-1.5 font-mono text-xs">Esc</kbd> para salir.</p>
+          <button id="btn-inspector" type="button" class="mt-5 rounded-2xl bg-gradient-to-r from-aqua to-cielo px-5 py-3 font-bold text-abismo transition hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-8px_#3ee6c1]" aria-pressed="false">Activar inspector</button>
         </div>
       </div>
     </section>
 
     <!-- ===== 7. CONTACTO: solo correo y GitHub ===== -->
-    <section id="contacto" data-nombre="Contacto" class="mx-auto max-w-[1400px] px-5 pt-24 pb-10 md:px-8 md:pt-36">
-      <div class="aparecer grid gap-6 lg:grid-cols-12">
-        <div class="regla h-px bg-tinta lg:col-span-12"></div>
-        <p class="ancho text-7xl leading-none font-black text-cobalto lg:col-span-2 md:text-8xl">07</p>
-        <div class="lg:col-span-10">
-          <p class="font-mono text-[11px] uppercase text-gris">(Hablemos)</p>
-          <h2 data-partir class="aparecer mt-2 text-5xl leading-[.95] font-extrabold tracking-[-.04em] md:text-7xl">Contacto</h2>
-        </div>
+    <section id="contacto" class="mx-auto max-w-6xl px-4 py-20 md:py-28">
+      <div class="aparecer text-center">
+        <span class="inline-grid size-12 place-items-center rounded-2xl border border-aqua/40 bg-aqua/10 font-mono text-sm text-acento">07</span>
+        <h2 class="mt-4 font-titulo text-4xl font-extrabold tracking-tight md:text-6xl">Contacto</h2>
+        <div class="mx-auto mt-4 h-1 w-24 rounded-full bg-gradient-to-r from-aqua via-cielo to-coral"></div>
       </div>
-      <!-- Filas de contacto: el correo se desliza al pasar el mouse -->
-      <ul class="mt-14 border-b border-tinta">
-        <li class="aparecer border-t border-tinta"><a href="mailto:CORREO-KEVIN" class="group grid items-baseline gap-1 py-6 md:grid-cols-12"><span class="font-mono text-xs uppercase text-gris md:col-span-3">Kevin Doblas</span><span class="ancho text-2xl font-black tracking-tight break-all transition-transform duration-500 group-hover:translate-x-3 group-hover:text-cobalto md:col-span-8 md:text-4xl">CORREO-KEVIN</span><span class="hidden text-right text-3xl transition-transform duration-500 group-hover:-rotate-45 md:col-span-1 md:block">→</span></a></li>
-        <li class="aparecer border-t border-tinta"><a href="mailto:CORREO-YENIFER" class="group grid items-baseline gap-1 py-6 md:grid-cols-12"><span class="font-mono text-xs uppercase text-gris md:col-span-3">Yenifer Guevara</span><span class="ancho text-2xl font-black tracking-tight break-all transition-transform duration-500 group-hover:translate-x-3 group-hover:text-cobalto md:col-span-8 md:text-4xl">CORREO-YENIFER</span><span class="hidden text-right text-3xl transition-transform duration-500 group-hover:-rotate-45 md:col-span-1 md:block">→</span></a></li>
-        <li class="aparecer border-t border-tinta"><a href="mailto:CORREO-CRISTIAN" class="group grid items-baseline gap-1 py-6 md:grid-cols-12"><span class="font-mono text-xs uppercase text-gris md:col-span-3">Cristian Rios</span><span class="ancho text-2xl font-black tracking-tight break-all transition-transform duration-500 group-hover:translate-x-3 group-hover:text-cobalto md:col-span-8 md:text-4xl">CORREO-CRISTIAN</span><span class="hidden text-right text-3xl transition-transform duration-500 group-hover:-rotate-45 md:col-span-1 md:block">→</span></a></li>
-        <li class="aparecer border-t border-tinta"><a href="https://github.com/USUARIO-GITHUB/portafolio" target="_blank" rel="noopener" class="enlace-repo group grid items-baseline gap-1 py-6 md:grid-cols-12"><span class="font-mono text-xs uppercase text-gris md:col-span-3">Repositorio en GitHub</span><span class="ancho text-2xl font-black tracking-tight transition-transform duration-500 group-hover:translate-x-3 group-hover:text-cobalto md:col-span-8 md:text-4xl">Todo el código y su historial ↗</span><span class="hidden text-right text-3xl transition-transform duration-500 group-hover:-rotate-45 md:col-span-1 md:block">→</span></a></li>
+      <ul class="mt-12 grid gap-4 md:grid-cols-3">
+        <li class="aparecer vidrio foco inclinar rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-aqua to-cielo font-titulo font-extrabold text-abismo">KD</span><h3 class="mt-4 font-titulo text-xl font-semibold">Kevin Doblas</h3><a href="mailto:CORREO-KEVIN" class="mt-1 inline-block break-all text-acento hover:underline">✉ CORREO-KEVIN</a></li>
+        <li class="aparecer vidrio foco inclinar rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-lima to-aqua font-titulo font-extrabold text-abismo">YG</span><h3 class="mt-4 font-titulo text-xl font-semibold">Yenifer Guevara</h3><a href="mailto:CORREO-YENIFER" class="mt-1 inline-block break-all text-acento hover:underline">✉ CORREO-YENIFER</a></li>
+        <li class="aparecer vidrio foco inclinar rounded-[1.6rem] p-6"><span class="grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-coral to-cielo font-titulo font-extrabold text-abismo">CR</span><h3 class="mt-4 font-titulo text-xl font-semibold">Cristian Rios</h3><a href="mailto:CORREO-CRISTIAN" class="mt-1 inline-block break-all text-acento hover:underline">✉ CORREO-CRISTIAN</a></li>
       </ul>
+      <a href="https://github.com/USUARIO-GITHUB/portafolio" target="_blank" rel="noopener" class="enlace-repo aparecer vidrio foco borde-vivo group mt-4 flex items-center justify-between gap-4 rounded-[1.6rem] p-6">
+        <span><b class="font-titulo text-xl">Repositorio en GitHub</b><br><span class="text-sm text-suave">Todo el código de esta página y su historial de commits.</span></span>
+        <span class="grid size-12 flex-none place-items-center rounded-full bg-aqua/15 text-xl transition group-hover:-rotate-45 group-hover:bg-aqua group-hover:text-abismo">→</span>
+      </a>
     </section>
   </main>
 
   <!-- ===== PIE DE PÁGINA: el año lo pone JavaScript ===== -->
-  <footer class="overflow-hidden px-5 pt-10 pb-6 md:px-8">
-    <p data-vel="0.08" class="ancho text-center text-[25vw] leading-[.8] font-black tracking-[-.05em] text-cobalto select-none" aria-hidden="true">D/G/R</p>
-    <div class="mx-auto mt-8 flex max-w-[1400px] flex-col gap-2 border-t border-tinta pt-4 pr-14 font-mono text-[11px] uppercase md:flex-row md:justify-between">
-      <p>© <span id="anio">2026</span> Kevin Doblas, Yenifer Guevara y Cristian Rios · Hecho con HTML, Tailwind CSS y JavaScript, con apoyo de IA</p>
-      <p>Proyecto final HDI2000 — ITSE · Prof. Jahir Agudo</p>
-    </div>
+  <footer class="border-t border-borde px-4 py-8 pr-20 text-center text-sm text-suave md:pl-24">
+    <p>© <span id="anio">2026</span> Kevin Doblas, Yenifer Guevara y Cristian Rios · Hecho con HTML, Tailwind CSS y JavaScript, con apoyo de IA</p>
+    <p class="mt-1">Proyecto final HDI2000 — ITSE · Prof. Jahir Agudo</p>
   </footer>
 
   <!-- Botón "volver arriba" (aparece al bajar más de 400 px) -->
-  <a id="btn-arriba" href="#inicio" class="pointer-events-none fixed right-4 bottom-4 z-40 grid size-12 translate-y-4 place-items-center rounded-full bg-cobalto text-xl text-[#eeeae1] opacity-0 transition duration-500 hover:-translate-y-1" aria-label="Volver arriba">↑</a>
+  <a id="btn-arriba" href="#inicio" class="vidrio pointer-events-none fixed right-4 bottom-4 z-30 grid size-12 translate-y-4 place-items-center rounded-2xl text-xl opacity-0 transition hover:border-aqua" aria-label="Volver arriba">↑</a>
 
   <!-- Globo del modo inspector -->
-  <div id="globo" class="pointer-events-none fixed z-[90] hidden max-w-xs border border-[#121212] bg-[#f7f5f0] p-3 font-mono text-xs text-[#121212] shadow-[6px_6px_0_#2337ff]"></div>
+  <div id="globo" class="pointer-events-none fixed z-50 hidden max-w-xs rounded-2xl border border-aqua/40 bg-[#031a1d]/95 p-3 font-mono text-xs text-white shadow-xl backdrop-blur"></div>
 
   <!-- Nuestro JavaScript: siempre al final del body -->
   <script src="js/main.js"></script>

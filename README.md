@@ -29,13 +29,13 @@ portafolio/
 
 ## Diseño
 
-Identidad "Pliego": papel crema, tinta negra y un solo color fuerte (azul cobalto), retícula suiza de 12 columnas visible, tipografía Archivo (ancho variable) e IBM Plex Mono para las etiquetas.
+Identidad "Aurora": fondo oscuro verde azulado con una aurora boreal animada (canvas), paneles de vidrio, colores aguamarina, celeste, lima y coral, tipografías Bricolage Grotesque, Manrope y JetBrains Mono. Tiene modo claro.
 
 ## JavaScript
 
-1. Menú hamburguesa en el celular (menú de pantalla completa)
+1. Menú hamburguesa en el celular
 2. Año automático en el footer
-3. Extras: modo claro/oscuro que se recuerda, filtro de evidencias por unidad, títulos que se revelan palabra por palabra, números que cuentan, parallax, franja de texto que reacciona al scroll, línea de tiempo horizontal, reflexión que se "entinta" al bajar, cursor propio y botón "volver arriba"
+3. Extras: modo claro/oscuro que se recuerda, filtro de evidencias por unidad, aparición en cascada al hacer scroll, efecto máquina de escribir, números que cuentan, aurora y luciérnagas animadas en canvas, tarjetas con inclinación 3D y foco de luz, línea de tiempo que se rellena al bajar, dock con la sección activa y botón "volver arriba"
 4. **Sección "Así está hecha esta página"**: un explorador que lee el HTML y el JavaScript reales de la página y explica cada línea, un traductor de clases de Tailwind y un modo inspector
 
 ## Uso de IA
