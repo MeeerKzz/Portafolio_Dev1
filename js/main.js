@@ -5,7 +5,7 @@
    ============================================================= */
 
 // Enlace del repositorio en GitHub (se usa en las tarjetas y en el contacto)
-const REPO = 'https://github.com/USUARIO-GITHUB/portafolio';
+const REPO = 'https://github.com/MeeerKzz/portafolio';
 
 // ¿El usuario pidió menos movimiento en su sistema? Entonces no animamos.
 const QUIETO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
